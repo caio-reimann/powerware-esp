@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Ligação da ESP32-H2-DevKitM-1 ao módulo MAX3232, ao botão, ao LED e ao DB-9 do Powerware 9120</title>
+  <rect width="1280" height="1080" fill="#f6f3ec"/>
+  <text x="36" y="38" font-size="24" font-weight="700" fill="#1c1917">Ligação na placa que está na bancada</text>
+  <text x="36" y="62" font-size="14" fill="#44403c">Frente da DevKitM-1, módulo para cima e USB para baixo. Na coluna da direita: 10 e 11 na UART, 12 no botão, 22 no LED.</text>
+
+  <!-- board -->
+  <rect x="28" y="88" width="390" height="700" rx="18" fill="#171717"/>
+  <rect x="108" y="104" width="200" height="58" rx="4" fill="#d6d3d1" stroke="#a8a29e"/>
+  <text x="208" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">ESP32-H2-MINI-1</text>
+  <text x="208" y="146" text-anchor="middle" font-size="11" fill="#44403c">coluna esquerda J1 · direita J3</text>
+
+  <!-- J1 pins -->
+  <g font-size="12" font-weight="600">
+    <circle cx="58" cy="184" r="9" fill="#c2410c"/>
+    <text x="78" y="188" fill="#fdba74">3V3</text>
+    <g fill="#a8a29e">
+      <text x="78" y="216">RST</text>
+      <text x="78" y="244">0</text>
+      <text x="78" y="272">1</text>
+      <text x="78" y="300">2</text>
+      <text x="78" y="328">3</text>
+      <text x="78" y="356">13/N</text>
+      <text x="78" y="384">14/N</text>
+      <text x="78" y="412">4</text>
+      <text x="78" y="440">5</text>
+      <text x="78" y="468">NC</text>
+      <text x="78" y="496">VBAT</text>
+    </g>
+    <circle cx="58" cy="520" r="8" fill="#e7e5e4"/>
+    <text x="78" y="524" fill="#e7e5e4">G</text>
+    <circle cx="58" cy="548" r="8" fill="#7f1d1d"/>
+    <text x="78" y="552" fill="#fca5a5">5V sem fio</text>
+    <circle cx="58" cy="576" r="8" fill="#e7e5e4"/>
+    <text x="78" y="580" fill="#e7e5e4">G</text>
+
+    <!-- J3 -->
+    <circle cx="358" cy="184" r="8" fill="#e7e5e4"/>
+    <text x="342" y="188" text-anchor="end" fill="#e7e5e4">G</text>
+    <text x="342" y="216" text-anchor="end" fill="#78716c">TX</text>
+    <text x="342" y="244" text-anchor="end" fill="#78716c">RX</text>
+    <circle cx="358" cy="268" r="9" fill="#1d4ed8"/>
+    <text x="342" y="272" text-anchor="end" fill="#93c5fd">10  TX UART1</text>
+    <circle cx="358" cy="296" r="9" fill="#047857"/>
+    <text x="342" y="300" text-anchor="end" fill="#6ee7b7">11  RX UART1</text>
+    <circle cx="358" cy="352" r="8" fill="#d97706"/>
+    <text x="342" y="356" text-anchor="end" fill="#fcd34d">12  botão</text>
+    <circle cx="358" cy="408" r="8" fill="#7c3aed"/>
+    <text x="342" y="412" text-anchor="end" fill="#ddd6fe">22  LED</text>
+    <g fill="#a8a29e">
+      <text x="342" y="328" text-anchor="end">25</text>
+      <text x="342" y="384" text-anchor="end">8</text>
+      <text x="342" y="440" text-anchor="end">G</text>
+      <text x="342" y="468" text-anchor="end">9</text>
+      <text x="342" y="496" text-anchor="end">G</text>
+      <text x="342" y="524" text-anchor="end">27</text>
+      <text x="342" y="552" text-anchor="end">26</text>
+      <text x="342" y="580" text-anchor="end">G</text>
+    </g>
+  </g>
+
+  <rect x="58" y="640" width="120" height="54" rx="6" fill="#d6d3d1"/>
+  <text x="118" y="662" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">J2 UART</text>
+  <text x="118" y="680" text-anchor="middle" font-size="10" fill="#44403c">ponte USB-UART</text>
+  <rect x="238" y="640" width="120" height="54" rx="6" fill="#e7e5e4"/>
+  <text x="298" y="662" text-anchor="middle" font-size="12" font-weight="700" fill="#1c1917">J4 USB</text>
+  <text x="298" y="680" text-anchor="middle" font-size="10" fill="#44403c">USB nativa, gravação</text>
+  <text x="208" y="724" text-anchor="middle" font-size="11" fill="#a8a29e">RESET e BOOT ficam no meio da placa, sem fio</text>
+  <text x="208" y="748" text-anchor="middle" font-size="11" fill="#d6d3d1">12: botão ao G, 10 s apaga o pareamento</text>
+  <text x="208" y="766" text-anchor="middle" font-size="11" fill="#d6d3d1">22: LED ao G. Pisca 0,5 s solto; aceso na rede</text>
+
+  <!-- wires from board to max. 3V3 sobe por fora da placa e desce no vão. -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M49 184 H16 V76 H470 V174 H540" stroke="#c2410c"/>
+    <path d="M366 184 H440 V228 H540" stroke="#1c1917"/>
+    <path d="M366 268 H480 V290 H540" stroke="#1d4ed8"/>
+    <path d="M366 296 H510 V344 H540" stroke="#047857"/>
+  </g>
+
+  <!-- MAX -->
+  <rect x="520" y="88" width="360" height="700" rx="16" fill="#fff" stroke="#1c1917" stroke-width="1.5"/>
+  <text x="540" y="118" font-size="16" font-weight="700" fill="#1c1917">Módulo MAX3232</text>
+  <text x="540" y="138" font-size="12" fill="#57534e">3,3 V. Capacitores já estão na placa.</text>
+
+  <g font-size="14">
+    <rect x="540" y="156" width="320" height="36" rx="8" fill="#ffedd5" stroke="#c2410c"/>
+    <text x="554" y="179" font-weight="700" fill="#1c1917">VCC</text>
+    <text x="640" y="179" font-size="12" fill="#9a3412">3,3 V, jumper em 3,3 V se houver</text>
+
+    <rect x="540" y="210" width="320" height="36" rx="8" fill="#f5f5f4" stroke="#1c1917"/>
+    <text x="554" y="233" font-weight="700" fill="#1c1917">GND</text>
+    <text x="640" y="233" font-size="12" fill="#44403c">comum com o pino 5</text>
+
+    <rect x="540" y="268" width="320" height="44" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="554" y="286" font-weight="700" fill="#1c1917">RXD · T1IN</text>
+    <text x="554" y="304" font-size="12" fill="#1e3a8a">entrada TTL ← GPIO10</text>
+
+    <rect x="540" y="322" width="320" height="44" rx="8" fill="#d1fae5" stroke="#047857"/>
+    <text x="554" y="340" font-weight="700" fill="#1c1917">TXD · R1OUT</text>
+    <text x="554" y="358" font-size="12" fill="#064e3b">saída TTL → GPIO11</text>
+  </g>
+
+  <text x="540" y="390" font-size="13" font-weight="700" fill="#1c1917">Lado RS-232 do mesmo módulo</text>
+  <g font-size="14">
+    <rect x="540" y="404" width="320" height="48" rx="8" fill="#d1fae5" stroke="#047857"/>
+    <text x="554" y="424" font-weight="700" fill="#1c1917">RIN · R1IN</text>
+    <text x="554" y="442" font-size="12" fill="#064e3b">entrada ← pino 2 do UPS</text>
+
+    <rect x="540" y="462" width="320" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="554" y="482" font-weight="700" fill="#1c1917">TOUT · T1OUT</text>
+    <text x="554" y="500" font-size="12" fill="#1e3a8a">saída → pino 3 do UPS</text>
+
+    <rect x="540" y="520" width="320" height="36" rx="8" fill="#f5f5f4" stroke="#1c1917"/>
+    <text x="554" y="543" font-weight="700" fill="#1c1917">GND</text>
+    <text x="640" y="543" font-size="12" fill="#44403c">pino 5 do DB-9</text>
+  </g>
+  <text x="540" y="586" font-size="12" fill="#57534e">Módulo com DB-9 fêmea: o pino 2 desse</text>
+  <text x="540" y="604" font-size="12" fill="#57534e">conector é o RIN, e o pino 3 é o TOUT.</text>
+  <text x="540" y="630" font-size="12" fill="#57534e">Se a serigrafia inverter os nomes, vale</text>
+  <text x="540" y="648" font-size="12" fill="#57534e">a direção: saída do UPS no RIN, TOUT</text>
+  <text x="540" y="666" font-size="12" fill="#57534e">no pino 3 do UPS.</text>
+  <text x="540" y="700" font-size="12" fill="#44403c">TX e RX da coluna direita são a UART0</text>
+  <text x="540" y="718" font-size="12" fill="#44403c">(GPIO24 e GPIO23). A serial do nobreak</text>
+  <text x="540" y="736" font-size="12" fill="#44403c">não usa esses dois pinos.</text>
+  <text x="540" y="764" font-size="12" fill="#44403c">12 é o botão, 22 é o LED. 8, 9, 26 e 27 livres.</text>
+
+  <!-- wires max to ups -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M860 428 H978" stroke="#047857"/>
+    <path d="M860 486 H978" stroke="#1d4ed8"/>
+    <path d="M860 538 H978" stroke="#1c1917"/>
+  </g>
+
+  <!-- UPS -->
+  <rect x="960" y="88" width="288" height="700" rx="16" fill="#fff" stroke="#1c1917" stroke-width="1.5"/>
+  <text x="978" y="118" font-size="16" font-weight="700" fill="#1c1917">9120, DB-9 fêmea</text>
+  <text x="978" y="138" font-size="12" fill="#57534e">Guia 700–3000 VA</text>
+
+  <g font-size="14">
+    <rect x="978" y="404" width="252" height="48" rx="8" fill="#d1fae5" stroke="#047857"/>
+    <text x="992" y="424" font-weight="700" fill="#1c1917">Pino 2 · RxD</text>
+    <text x="992" y="442" font-size="12" fill="#064e3b">o UPS transmite</text>
+
+    <rect x="978" y="462" width="252" height="48" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="992" y="482" font-weight="700" fill="#1c1917">Pino 3 · TxD</text>
+    <text x="992" y="500" font-size="12" fill="#1e3a8a">o UPS recebe</text>
+
+    <rect x="978" y="520" width="252" height="36" rx="8" fill="#f5f5f4" stroke="#1c1917"/>
+    <text x="992" y="543" font-weight="700" fill="#1c1917">Pino 5 · GND</text>
+  </g>
+
+  <rect x="978" y="168" width="252" height="210" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+  <text x="992" y="194" font-size="13" font-weight="700" fill="#7f1d1d">Sem fio</text>
+  <text x="992" y="218" font-size="13" fill="#44403c">1 relé de bateria baixa</text>
+  <text x="992" y="240" font-size="13" fill="#44403c">4, 6 e 7 sem ligação</text>
+  <text x="992" y="262" font-size="13" fill="#44403c">8 relé de falha da rede</text>
+  <text x="992" y="284" font-size="13" fill="#7f1d1d">9  +8 V a +24 V</text>
+  <text x="992" y="314" font-size="12" fill="#57534e">Cabo de 9 vias leva o pino 9.</text>
+  <text x="992" y="332" font-size="12" fill="#57534e">Este cabo deixa o 9 vazio.</text>
+  <text x="992" y="356" font-size="12" fill="#57534e">USB do nobreak e o DB-9</text>
+  <text x="992" y="372" font-size="12" fill="#57534e">não funcionam juntos.</text>
+
+  <text x="978" y="590" font-size="12" fill="#57534e">O pino 3 também é o Conditional</text>
+  <text x="978" y="608" font-size="12" fill="#57534e">Power Off. A UART fica em marca.</text>
+  <text x="978" y="626" font-size="12" fill="#57534e">Desligar é comando XCP, não nível.</text>
+  <text x="978" y="654" font-size="12" fill="#57534e">Teste com a rede presente e sem</text>
+  <text x="978" y="672" font-size="12" fill="#57534e">carga crítica. O nobreak permanece</text>
+  <text x="978" y="690" font-size="12" fill="#57534e">fechado.</text>
+  <text x="978" y="730" font-size="12" fill="#44403c">O desenho do cabo, com a vista</text>
+  <text x="978" y="748" font-size="12" fill="#44403c">dos copos de solda, está em</text>
+  <text x="978" y="766" font-size="12" fill="#44403c">docs/cabo-db9.svg.</text>
+
+  <rect x="28" y="808" width="1224" height="176" rx="14" fill="#fff" stroke="#1c1917"/>
+  <text x="48" y="836" font-size="16" font-weight="700" fill="#1c1917">Botão e LED no header J3</text>
+  <text x="48" y="856" font-size="12" fill="#57534e">Qualquer pino G serve. BOOT e RESET continuam sem fio.</text>
+
+  <g font-size="13" font-weight="700">
+    <circle cx="64" cy="892" r="8" fill="#d97706"/>
+    <text x="80" y="896" fill="#92400e">12</text>
+    <path d="M108 892 H150" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    <rect x="150" y="874" width="78" height="36" rx="8" fill="#fffbeb" stroke="#d97706"/>
+    <text x="189" y="896" text-anchor="middle" fill="#92400e">botão</text>
+    <path d="M228 892 H270" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="282" cy="892" r="8" fill="#e7e5e4" stroke="#1c1917"/>
+    <text x="298" y="896" fill="#1c1917">G</text>
+    <text x="328" y="896" font-weight="400" fill="#44403c">10 s seguidos apagam o pareamento</text>
+
+    <circle cx="64" cy="944" r="8" fill="#7c3aed"/>
+    <text x="80" y="948" fill="#5b21b6">22</text>
+    <path d="M108 944 H150" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+    <rect x="150" y="926" width="132" height="36" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+    <text x="216" y="948" text-anchor="middle" fill="#5b21b6">330 Ω a 1 kΩ</text>
+    <path d="M282 944 H324" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="324,932 344,944 324,956" fill="none" stroke="#7c3aed" stroke-width="2"/>
+    <path d="M344 932 V956" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+    <path d="M344 944 H386" fill="none" stroke="#1c1917" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="398" cy="944" r="8" fill="#e7e5e4" stroke="#1c1917"/>
+    <text x="414" y="948" fill="#1c1917">G</text>
+    <text x="444" y="948" font-weight="400" fill="#44403c">anodo no resistor, catodo no G</text>
+  </g>
+  <text x="328" y="920" font-size="12" fill="#57534e">Pull-up interno. Soltar antes dos 10 s não faz nada.</text>
+  <text x="444" y="968" font-size="12" fill="#57534e">Pisca a cada 0,5 s sem rede. Aceso direto quando pareado.</text>
+
+  <g font-size="13" fill="#1c1917">
+    <rect x="36" y="996" width="16" height="10" rx="2" fill="#1d4ed8"/>
+    <text x="58" y="1006">GPIO10 → RXD → TOUT → pino 3</text>
+    <rect x="340" y="996" width="16" height="10" rx="2" fill="#047857"/>
+    <text x="362" y="1006">pino 2 → RIN → TXD → GPIO11</text>
+    <rect x="680" y="996" width="16" height="10" rx="2" fill="#c2410c"/>
+    <text x="702" y="1006">3V3 → VCC</text>
+    <rect x="820" y="996" width="16" height="10" rx="2" fill="#1c1917"/>
+    <text x="842" y="1006">GND</text>
+    <rect x="920" y="996" width="16" height="10" rx="2" fill="#d97706"/>
+    <text x="942" y="1006">botão</text>
+    <rect x="1010" y="996" width="16" height="10" rx="2" fill="#7c3aed"/>
+    <text x="1032" y="1006">LED</text>
+  </g>
+  <text x="36" y="1036" font-size="12" fill="#57534e">Headers: guia da ESP32-H2-DevKitM-1, J1 e J3, conferidos com a serigrafia desta placa. DB-9: Powerware 9120 User's Guide, 700–3000 VA.</text>
+  <text x="36" y="1056" font-size="12" fill="#57534e">O G do topo da direita é o terra mais curto até o módulo. O botão e o LED podem usar esse G ou qualquer outro pino marcado G.</text>
+</svg>
