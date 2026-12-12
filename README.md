@@ -9,14 +9,17 @@ The module on the board, marked on the shield in the bench photo, is **ESP32-H2-
 ## Parts
 
 - Board with the Espressif ESP32-H2-MINI-1 module (DevKitM-1).
-- A MAX3232 module. The module board already has the charge-pump capacitors. Do not solder a loose MAX3232 or add capacitors.
-- Cable or wires with only DB-9 pins 2, 3, and 5. A full 9-pin cable also connects pin 9, and that pin must not enter the module.
+- MAX3232 RS-232-to-TTL module, board marking **HW-044**. Female DB-9 on the RS-232 side, 2.54 mm header `GND / TXD / RXD / VCC` on the TTL side, about 35 × 31 × 14 mm. Supply 3 V to 5 V. The charge-pump capacitors are already on the board. Do not solder a loose MAX3232 or add capacitors.
+- Two male DB-9 solder-cup connectors and two short plastic hoods, from a kit of five connectors and five hoods. The other three sets stay spare.
+- An Ethernet patch cable used as the serial cable. Four twisted pairs. Only the orange pair and the green pair are soldered (T568B colors). The blue and brown pairs are cut back.
+- Four female-to-female jumper wires for the TTL header. Both the HW-044 and the DevKit have male pins.
+- A 330 Ω resistor, for the LED.
+- A 5 mm blue LED, water-clear lens, about 4000 mcd at 20 mA, viewing angle about 20°, forward voltage about 3.0 V to 3.2 V, body about 5 mm in diameter and 8.6 mm tall.
+- A generic momentary pushbutton, normally open, two terminals. Not a latching switch.
 - A USB supply for the H2, on the same native USB port that is already connected.
 - A Zigbee coordinator in Home Assistant, within range of the H2 radio.
-- A momentary pushbutton, normally open.
-- A plain LED and a series resistor of 330 Ω to 1 kΩ.
 
-The MAX3232 accepts 3.0 V to 5.5 V. The ESP32-H2 is 3.3 V and does not tolerate 5 V on a GPIO. Power the module from the DevKit **3V3** pin. If the module has a 3.3 V / 5 V jumper, leave it at 3.3 V.
+The MAX3232 accepts 3.0 V to 5.5 V. The ESP32-H2 is 3.3 V and does not tolerate 5 V on a GPIO. Power the module from the DevKit **3V3** pin. Do not use the DevKit 5V pin. A printable A4 copy of the assembly steps is [docs/assembly.pdf](docs/assembly.pdf).
 
 ## 9120 serial port
 
@@ -44,7 +47,7 @@ All of this is done on the external connector. Do not open the UPS.
 
 ## MAX3232 wiring
 
-The TTL side of the module, on the most common silkscreen:
+The TTL side of the HW-044, printed `GND`, `TXD`, `RXD`, `VCC` on the 2.54 mm header:
 
 | Module pin | Connects to |
 | --- | --- |
@@ -55,7 +58,7 @@ The TTL side of the module, on the most common silkscreen:
 
 GPIO10 and GPIO11 are on header J3 of the ESP32-H2-DevKitM-1, marked `10` and `11`. They were chosen because they are not boot pins (GPIO8, GPIO9, GPIO2, GPIO3, GPIO25), not the native USB (GPIO26 D− and GPIO27 D+), and not the console UART0 (GPIO24 TX and GPIO23 RX, wired to the USB-UART bridge on the other USB port).
 
-If the module only has a header on the RS-232 side, instead of a DB-9:
+The HW-044 brings RS-232 out on the female DB-9, so the rows below are the cable, not a loose header. A module that has only a header, and no DB-9, would be wired by signal direction instead:
 
 | RS-232 side of the module | UPS DB-9 pin |
 | --- | --- |
@@ -63,13 +66,23 @@ If the module only has a header on the RS-232 side, instead of a DB-9:
 | TX, MAX3232 output (TOUT) | 3 (UPS input) |
 | GND | 5 |
 
-If the module has a female DB-9, the UPS also has a female DB-9. The cable needs male pins on both ends, and it carries only 2, 3, and 5, straight through:
+The HW-044 female DB-9 is wired as a DCE, the same way a serial port on a PC expects a modem: pin 2 is the RS-232 output (T1OUT), pin 3 is the RS-232 input (R1IN), pin 5 is ground. The 9120 female connector also transmits on pin 2 and receives on pin 3. A straight cable would tie the two transmitters together. This cable crosses 2 and 3 and leaves 5 straight:
 
-- UPS pin 2 → module pin 2
-- UPS pin 3 → module pin 3
+- UPS pin 2 → module pin 3
+- UPS pin 3 → module pin 2
 - UPS pin 5 → module pin 5
 
-That matches a module whose RS-232 input is on pin 2 and whose output is on pin 3, which is the usual wiring of these modules. If your module's silkscreen says the opposite, follow the signal direction (the UPS output on pin 2 enters RIN; TOUT enters UPS pin 3), not only the printed number.
+On a T568B Ethernet patch cable, use two twisted pairs and cut the other two back under the jacket:
+
+| Pair | Solid wire | White wire |
+| --- | --- | --- |
+| Orange | module pin 2 and UPS pin 3 | pin 5 at both ends |
+| Green | module pin 3 and UPS pin 2 | pin 5 at both ends |
+| Blue, brown | not used | not used |
+
+Both white wires land on pin 5 at each end, so pin 5 has two conductors. Pins 1, 4, 6, 7, 8, and 9 stay empty. Solder the cups, check continuity with the cable unplugged, then close a short plastic hood on each male. If the hood has a clamp, it bites the outer jacket, not the loose pairs.
+
+The TTL names on the HW-044 are the module's names. `TXD` is the TTL output and goes to GPIO11. `RXD` is the TTL input and comes from GPIO10. If the silkscreen on the board in hand reads the other way, follow the chip direction (the ESP transmit pin into T1IN, R1OUT into the ESP receive pin) and swap only those two jumpers. Do not swap 3V3 and GND.
 
 ## Pairing button and LED
 
@@ -79,12 +92,12 @@ Both sit on the same J3 header, below the UART. GPIO12 and GPIO22 are also outsi
 | --- | --- |
 | One button terminal | GPIO12, silkscreen `12` |
 | The other button terminal | any `G` pin |
-| Resistor (330 Ω to 1 kΩ) and LED anode | GPIO22, silkscreen `22` |
-| LED cathode | any `G` pin |
+| 330 Ω resistor and the LED anode (longer lead) | GPIO22, silkscreen `22` |
+| LED cathode (shorter lead, flat on the package) | any `G` pin |
 
-The pull-up is internal. The button counts only when it closes to ground. Holding it for 10 seconds straight clears the Zigbee pairing and reboots the H2, which looks again for a coordinator that is allowing joins. Releasing it before 10 seconds does nothing.
+The pull-up is internal. The button counts only when it closes to ground. Holding it for 10 seconds straight clears the Zigbee pairing and reboots the H2, which looks again for a coordinator that is allowing joins. Releasing it before 10 seconds does nothing. A latching button would hold that line and is the wrong part.
 
-The LED is on at a high level. It changes state every 0.5 s while the end device is not on a network. When pairing completes, it stays on without blinking.
+The LED is on at a high level. It changes state every 0.5 s while the end device is not on a network. When pairing completes, it stays on without blinking. This blue LED is rated about 4000 mcd at 20 mA, with a forward voltage of about 3.0 V to 3.2 V. The GPIO is 3.3 V, so 330 Ω leaves well under 2 mA, which is enough for a 20° indicator and stays clear of the pin's limit. Do not omit the resistor. If the LED stays dark, try 220 Ω or 150 Ω, still in series. Do not tie the LED straight across GPIO22 and ground.
 
 ## Diagrams
 
@@ -96,9 +109,9 @@ On the back, with the module label up, the image is mirrored: 3V3 on the right, 
 
 ![DB-9 cable assembly, pins 2, 3, and 5](docs/cabo-db9.svg)
 
-On the cable, the solder-cup view of the male matches the hole view of the 9120. Wide row up: left to right, 5, 4, 3, 2, 1. The wires run straight, 2 to 2, 3 to 3, 5 to 5. Pins 1, 4, 6, 7, 8, and 9 stay empty.
+On the cable, the solder-cup view of the male matches the hole view of the 9120. Wide row up: left to right, 5, 4, 3, 2, 1. Pins 2 and 3 cross between the two males. Pin 5 is straight. Pins 1, 4, 6, 7, 8, and 9 stay empty.
 
-With the cable still unplugged, a continuity meter must find 2–2, 3–3, and 5–5, and must find pin 9 isolated from 2, 3, and 5 on both ends. The same for pins 1 and 8. Then the cable goes into the UPS with utility present and no critical load.
+With the cable still unplugged, a continuity meter must find UPS pin 2 to module pin 3, UPS pin 3 to module pin 2, and pin 5 to pin 5. Pin 2 must not conduct to pin 2. Pin 9 must be isolated from 2, 3, and 5 on both ends. The same for pins 1 and 8. Then the cable goes into the UPS with utility present and no critical load.
 
 ## Flash the firmware
 

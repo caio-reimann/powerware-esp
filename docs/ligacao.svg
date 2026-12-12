@@ -115,11 +115,11 @@
     <text x="554" y="543" font-weight="700" fill="#1c1917">GND</text>
     <text x="640" y="543" font-size="12" fill="#44403c">DB-9 pin 5</text>
   </g>
-  <text x="540" y="586" font-size="12" fill="#57534e">Female DB-9 on the module: pin 2 of</text>
-  <text x="540" y="604" font-size="12" fill="#57534e">that connector is RIN, and pin 3 is TOUT.</text>
-  <text x="540" y="630" font-size="12" fill="#57534e">If the silkscreen swaps the names,</text>
-  <text x="540" y="648" font-size="12" fill="#57534e">follow direction: UPS output into RIN,</text>
-  <text x="540" y="666" font-size="12" fill="#57534e">TOUT into UPS pin 3.</text>
+  <text x="540" y="586" font-size="12" fill="#57534e">HW-044 female DB-9: pin 2 is TOUT,</text>
+  <text x="540" y="604" font-size="12" fill="#57534e">pin 3 is RIN. The cable crosses them.</text>
+  <text x="540" y="630" font-size="12" fill="#57534e">UPS pin 2 goes to module pin 3.</text>
+  <text x="540" y="648" font-size="12" fill="#57534e">Module pin 2 goes to UPS pin 3.</text>
+  <text x="540" y="666" font-size="12" fill="#57534e">Pin 5 stays pin 5.</text>
   <text x="540" y="700" font-size="12" fill="#44403c">TX and RX on the right column are UART0</text>
   <text x="540" y="718" font-size="12" fill="#44403c">(GPIO24 and GPIO23). The UPS serial</text>
   <text x="540" y="736" font-size="12" fill="#44403c">does not use those two pins.</text>
@@ -190,7 +190,7 @@
     <text x="80" y="948" fill="#5b21b6">22</text>
     <path d="M108 944 H150" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
     <rect x="150" y="926" width="132" height="36" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
-    <text x="216" y="948" text-anchor="middle" fill="#5b21b6">330 Ω to 1 kΩ</text>
+    <text x="216" y="948" text-anchor="middle" fill="#5b21b6">330 Ω</text>
     <path d="M282 944 H324" fill="none" stroke="#7c3aed" stroke-width="3" stroke-linecap="round"/>
     <polygon points="324,932 344,944 324,956" fill="none" stroke="#7c3aed" stroke-width="2"/>
     <path d="M344 932 V956" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>

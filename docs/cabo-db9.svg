@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1088" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title>DB-9 cable assembly, pins 2, 3, and 5 only</title>
+  <title>DB-9 cable for the HW-044: pins 2 and 3 cross, pin 5 straight</title>
   <rect width="1280" height="1088" fill="#f6f3ec"/>
-  <text x="36" y="40" font-size="24" font-weight="700" fill="#1c1917">Serial cable: pins 2, 3, and 5 only</text>
-  <text x="36" y="64" font-size="14" fill="#44403c">Two males, straight wires. The solder-cup view matches the holes of the 9120 female DB-9.</text>
+  <text x="36" y="40" font-size="24" font-weight="700" fill="#1c1917">Serial cable: cross 2 and 3, straight 5</text>
+  <text x="36" y="64" font-size="14" fill="#44403c">Two male solder cups. The HW-044 and the 9120 both transmit on pin 2, so the cable crosses 2 and 3.</text>
 
   <defs>
     <g id="db9">
@@ -36,31 +36,31 @@
   <use href="#db9" x="48" y="132"/>
 
   <text x="860" y="100" font-size="15" font-weight="700" fill="#1c1917">Male on the 9120 side</text>
-  <text x="860" y="118" font-size="12" fill="#57534e">The same view. Wire 2 meets cup 2.</text>
+  <text x="860" y="118" font-size="12" fill="#57534e">Same view. Module cup 2 meets UPS cup 3.</text>
   <use href="#db9" x="860" y="132"/>
 
   <!-- wires leaving pin 2, 3, 5 downward then across -->
   <g fill="none" stroke-width="4" stroke-linecap="round">
-    <path d="M256 174 V276 H1068 V174" stroke="#047857"/>
-    <path d="M202 174 V308 H1014 V174" stroke="#1d4ed8"/>
+    <path d="M256 174 V260 H1014 V174" stroke="#047857"/>
+    <path d="M202 174 V300 H1068 V174" stroke="#1d4ed8"/>
     <path d="M94 174 V340 H906 V174" stroke="#1c1917"/>
   </g>
   <g font-size="13" font-weight="700">
-    <rect x="500" y="258" width="130" height="18" fill="#f6f3ec"/>
-    <text x="508" y="272" fill="#047857">pin 2 — pin 2</text>
-    <rect x="500" y="290" width="130" height="18" fill="#f6f3ec"/>
-    <text x="508" y="304" fill="#1d4ed8">pin 3 — pin 3</text>
-    <rect x="500" y="322" width="130" height="18" fill="#f6f3ec"/>
-    <text x="508" y="336" fill="#1c1917">pin 5 — pin 5</text>
+    <rect x="520" y="246" width="150" height="18" fill="#f6f3ec"/>
+    <text x="528" y="260" fill="#047857">module 2 → UPS 3</text>
+    <rect x="520" y="286" width="150" height="18" fill="#f6f3ec"/>
+    <text x="528" y="300" fill="#1d4ed8">module 3 → UPS 2</text>
+    <rect x="520" y="326" width="150" height="18" fill="#f6f3ec"/>
+    <text x="528" y="340" fill="#1c1917">pin 5 — pin 5</text>
   </g>
 
   <g font-size="13" fill="#1c1917">
     <rect x="48" y="368" width="14" height="14" rx="7" fill="#d1fae5" stroke="#047857"/>
-    <text x="70" y="380">2 soldered. The UPS transmits here.</text>
+    <text x="70" y="380">Module 2 → UPS 3. Module transmits.</text>
     <rect x="360" y="368" width="14" height="14" rx="7" fill="#dbeafe" stroke="#1d4ed8"/>
-    <text x="382" y="380">3 soldered. The UPS receives here.</text>
+    <text x="382" y="380">Module 3 → UPS 2. UPS transmits.</text>
     <rect x="700" y="368" width="14" height="14" rx="7" fill="#e7e5e4" stroke="#1c1917"/>
-    <text x="722" y="380">5 soldered. Ground.</text>
+    <text x="722" y="380">5 to 5. Both pair grounds.</text>
     <rect x="48" y="394" width="14" height="14" rx="7" fill="#fee2e2" stroke="#b91c1c"/>
     <text x="70" y="406">1, 8, and 9 empty. Pin 9 is +8 V to +24 V.</text>
     <rect x="420" y="394" width="14" height="14" rx="7" fill="#fafaf9" stroke="#a8a29e"/>
@@ -78,35 +78,35 @@
   <text x="380" y="650" font-size="14" fill="#1c1917">Pin 9: first hole from the left, bottom row.</text>
   <text x="380" y="676" font-size="14" fill="#1c1917">That hole has no contact in the cable.</text>
   <text x="380" y="712" font-size="13" fill="#57534e">Cable unplugged, meter on continuity:</text>
-  <text x="380" y="734" font-size="13" fill="#57534e">2–2, 3–3, and 5–5 conduct. 2 is isolated from 3.</text>
-  <text x="380" y="756" font-size="13" fill="#57534e">9, 1, and 8 isolated from 2, 3, and 5.</text>
+  <text x="380" y="734" font-size="13" fill="#57534e">UPS 2–module 3, UPS 3–module 2, 5–5.</text>
+  <text x="380" y="756" font-size="13" fill="#57534e">Pin 2 does not meet pin 2. 9, 1, 8 open.</text>
 
   <!-- header-only module -->
   <rect x="796" y="430" width="448" height="340" rx="14" fill="#fff" stroke="#1c1917"/>
-  <text x="816" y="460" font-size="16" font-weight="700" fill="#1c1917">Module without a DB-9 connector</text>
-  <text x="816" y="480" font-size="12" fill="#57534e">One male only, on the UPS. Three wires on the RS-232 header.</text>
+  <text x="816" y="460" font-size="16" font-weight="700" fill="#1c1917">HW-044 female DB-9</text>
+  <text x="816" y="480" font-size="12" fill="#57534e">Pin 2 is the RS-232 output. Pin 3 is the input.</text>
   <g font-size="14">
     <rect x="816" y="506" width="408" height="52" rx="8" fill="#d1fae5" stroke="#047857"/>
-    <text x="830" y="528" font-weight="700" fill="#1c1917">Module RIN</text>
-    <text x="830" y="548" font-size="12" fill="#064e3b">to cup 2</text>
+    <text x="830" y="528" font-weight="700" fill="#1c1917">Orange pair</text>
+    <text x="830" y="548" font-size="12" fill="#064e3b">solid to module 2 and UPS 3; white to pin 5</text>
     <rect x="816" y="570" width="408" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
-    <text x="830" y="592" font-weight="700" fill="#1c1917">Module TOUT</text>
-    <text x="830" y="612" font-size="12" fill="#1e3a8a">to cup 3</text>
+    <text x="830" y="592" font-weight="700" fill="#1c1917">Green pair</text>
+    <text x="830" y="612" font-size="12" fill="#1e3a8a">solid to module 3 and UPS 2; white to pin 5</text>
     <rect x="816" y="634" width="408" height="52" rx="8" fill="#f5f5f4" stroke="#1c1917"/>
-    <text x="830" y="656" font-weight="700" fill="#1c1917">Module GND</text>
-    <text x="830" y="676" font-size="12" fill="#44403c">to cup 5</text>
+    <text x="830" y="656" font-weight="700" fill="#1c1917">Blue and brown pairs</text>
+    <text x="830" y="676" font-size="12" fill="#44403c">cut back under the jacket. Do not solder them.</text>
   </g>
-  <text x="816" y="714" font-size="13" fill="#44403c">The other cups stay empty.</text>
-  <text x="816" y="738" font-size="13" fill="#44403c">Module with a female DB-9: use the</text>
-  <text x="816" y="760" font-size="13" fill="#44403c">male-to-male cable drawn above.</text>
+  <text x="816" y="714" font-size="13" fill="#44403c">Two male solder cups, two short plastic hoods.</text>
+  <text x="816" y="738" font-size="13" fill="#44403c">Pins 1, 4, 6, 7, 8, and 9 stay empty.</text>
+  <text x="816" y="760" font-size="13" fill="#44403c">Pin 9 on the UPS is +8 V to +24 V.</text>
 
   <text x="36" y="810" font-size="15" font-weight="700" fill="#1c1917">On the bench</text>
-  <text x="36" y="836" font-size="14" fill="#1c1917">1. Solder 2, 3, and 5.  2. Meter the cable off the UPS.  3. Plug in with utility present and no critical load.</text>
+  <text x="36" y="836" font-size="14" fill="#1c1917">1. Solder the cross and pin 5.  2. Meter the cable off the UPS.  3. Plug in with utility present and no critical load.</text>
   <text x="36" y="862" font-size="14" fill="#44403c">Pin 3 turns the 9120 output off if it stays at an RS-232 low for more than 0.4 s while utility is absent.</text>
   <text x="36" y="886" font-size="14" fill="#44403c">The UART idles at mark. Cutting the output is an XCP command, not a level held on this pin.</text>
   <text x="36" y="914" font-size="14" fill="#44403c">Shielded cable: the shield may go to pin 5 at one end only. The shield must not touch pin 9.</text>
   <text x="36" y="948" font-size="13" fill="#57534e">Pinout: Powerware 9120 User's Guide, 700–3000 VA, Communication Port Pin Assignment. The 6000 VA guide changes pin 4; here pin 4 stays empty.</text>
   <text x="36" y="976" font-size="13" fill="#57534e">The numbers drawn are the hole face and the male solder side. They match, so the male mates number to number.</text>
   <text x="36" y="1012" font-size="13" fill="#57534e">The UPS connector is not opened. All assembly is on the cable and the module.</text>
-  <text x="36" y="1044" font-size="13" fill="#57534e">Suggested colors, if the wire allows: green on 2, blue on 3, black on 5.</text>
+  <text x="36" y="1044" font-size="13" fill="#57534e">Ethernet patch cable, T568B colors: orange pair on module 2, green pair on module 3, both whites on pin 5.</text>
 </svg>
