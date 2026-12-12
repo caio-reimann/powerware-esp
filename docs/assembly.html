@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Powerware 9120 — assembly</title>
+  <style>
+    @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Liberation Sans", "Nimbus Sans", Helvetica, Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.35;
+      color: #1c1917;
+    }
+    h1 { font-size: 18pt; line-height: 1.2; margin: 0 0 4px; }
+    h2 { font-size: 13pt; margin: 16px 0 6px; break-after: avoid; }
+    p { margin: 0 0 8px; }
+    ol, ul { margin: 0 0 8px; padding-left: 1.2em; }
+    li { margin: 0 0 3px; }
+    table { width: 100%; border-collapse: collapse; margin: 0 0 10px; break-inside: avoid; }
+    th, td { border: 1px solid #a8a29e; padding: 3px 6px; text-align: left; vertical-align: top; }
+    th { background: #f5f5f4; font-weight: 700; }
+    code { font-family: "Liberation Mono", "Nimbus Mono", monospace; font-size: 0.92em; }
+    .lede { margin-bottom: 10px; }
+    .note { border-left: 3px solid #1c1917; padding: 2px 0 2px 8px; margin: 0 0 8px; }
+    figure { margin: 0; break-before: page; }
+    figure img { width: 100%; height: auto; }
+    figcaption { font-size: 9.5pt; margin-top: 4px; }
+    .keep { break-inside: avoid; }
+  </style>
+</head>
+<body>
+  <h1>Powerware 9120 — assembly</h1>
+  <p class="lede">ESP32-H2-DevKitM-1, HW-044 MAX3232, Ethernet serial cable, momentary button, and blue LED. Print on A4. Firmware, flashing, and Home Assistant pairing are in <code>README.md</code>.</p>
+
+  <h2>Parts</h2>
+  <table>
+    <thead><tr><th>Part</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>ESP32-H2-DevKitM-1</td><td>Module ESP32-H2-MINI-1. Native USB is the right-hand socket, marked USB. The left socket, marked UART, is not the flash port and is not the UPS port.</td></tr>
+      <tr><td>HW-044</td><td>MAX3232 RS-232-to-TTL module. Female DB-9, header <code>GND / TXD / RXD / VCC</code> at 2.54 mm, about 35 × 31 × 14 mm. Supply 3 V to 5 V. Charge-pump capacitors are already on the board.</td></tr>
+      <tr><td>DB-9 kit</td><td>Five male solder-cup DB-9 connectors and five short plastic hoods. This cable uses two connectors and two hoods.</td></tr>
+      <tr><td>Ethernet patch cable</td><td>The serial cable. T568B colors: orange pair and green pair are soldered. Blue and brown pairs are cut back.</td></tr>
+      <tr><td>Jumpers</td><td>Four female-to-female wires. The HW-044 header and the DevKit header are both male pins.</td></tr>
+      <tr><td>Resistor</td><td>330 Ω, in series with the LED.</td></tr>
+      <tr><td>LED</td><td>5 mm, blue, water-clear lens. About 4000 mcd at 20 mA, viewing angle about 20°, forward voltage about 3.0 V to 3.2 V. Body about 5 mm across and 8.6 mm tall.</td></tr>
+      <tr><td>Button</td><td>Generic momentary switch, normally open, two terminals. Not a latching switch.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Leave these alone</h2>
+  <ul>
+    <li>Do not open the UPS. All of the work is on the cable, the module, and the DevKit.</li>
+    <li>Do not feed the HW-044 or the LED from the DevKit <strong>5V</strong> pin. Use <strong>3V3</strong>.</li>
+    <li>Do not solder DB-9 pins 1, 4, 6, 7, 8, or 9. Pin 9 on the 9120 is +8 V to +24 V. Pins 1 and 8 are relay contacts, not RS-232.</li>
+    <li>The UPS USB port and the DB-9 do not work at the same time. Use the DB-9.</li>
+    <li>The first plug-in is with utility power present and no critical load on the output. Pin 3 of the 9120 is also Conditional Power Off: an RS-232 low for more than 0.4 s, while utility is absent, turns the output off until utility returns.</li>
+  </ul>
+
+  <h2>1. Power and TTL</h2>
+  <p>Header J1 is the left column, module up and USB sockets down. Header J3 is the right column. GPIO10 and GPIO11 are marked <code>10</code> and <code>11</code>, just below RX. They are not boot pins, not the native USB, and not the console UART on GPIO23 and GPIO24.</p>
+  <table>
+    <thead><tr><th>HW-044 pin</th><th>Goes to</th></tr></thead>
+    <tbody>
+      <tr><td>VCC</td><td>DevKit <strong>3V3</strong>. Not 5V.</td></tr>
+      <tr><td>GND</td><td>Any DevKit <code>G</code>. The shortest one is the G at the top of the right column.</td></tr>
+      <tr><td>RXD</td><td>GPIO10. This pin is the TTL input of the module. The ESP transmits here.</td></tr>
+      <tr><td>TXD</td><td>GPIO11. This pin is the TTL output of the module. The ESP receives here.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Those TXD and RXD names belong to the module. If the board in hand prints them the other way around, swap only the two signal jumpers. Do not swap 3V3 and GND. The small LED on the HW-044 is the module's own indicator. The pairing LED is the separate 5 mm part on GPIO22.</p>
+
+  <h2>2. Serial cable</h2>
+  <p>Both the HW-044 and the 9120 have a female DB-9, and both transmit on pin 2 and receive on pin 3. The cable crosses 2 and 3. Pin 5 is straight. A straight 2-to-2 cable would tie the two transmitters together.</p>
+  <table>
+    <thead><tr><th>T568B pair</th><th>Solid wire</th><th>White wire</th></tr></thead>
+    <tbody>
+      <tr><td>Orange</td><td>Module pin 2 and UPS pin 3</td><td>Pin 5 at both ends</td></tr>
+      <tr><td>Green</td><td>Module pin 3 and UPS pin 2</td><td>Pin 5 at both ends</td></tr>
+      <tr><td>Blue and brown</td><td colspan="2">Cut back under the jacket. Do not solder.</td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>Cut the patch cable to length. A few metres is fine at 19200 baud. Strip about 25 mm of jacket at each end.</li>
+    <li>Keep each used pair twisted until it reaches the solder cup. Identify the pairs by the twist, not only by the stripe. If this cable is not T568B, pick any two pairs, write the colors down, and use the same color at both ends.</li>
+    <li>Fold the blue and brown pairs back under the jacket and tape them. They must not touch a cup, and they must not touch pin 9.</li>
+    <li>Solder-cup view, wide row up, left to right: 5, 4, 3, 2, 1. That is the same numbering as the holes on the 9120, looking at the rear panel. Tin the cup and the wire, then solder. Two white wires share pin 5 at each end.</li>
+    <li>Pins 1, 4, 6, 7, 8, and 9 stay empty.</li>
+    <li>With the cable unplugged, a continuity meter must show UPS pin 2 to module pin 3, UPS pin 3 to module pin 2, and pin 5 to pin 5. Pin 2 must not conduct to pin 2. Pins 1, 8, and 9 must be open to 2, 3, and 5 at both ends.</li>
+    <li>Close a short plastic hood on each male. If the hood has a clamp, it grips the outer jacket, not the loose pairs.</li>
+  </ol>
+  <p>On the HW-044, DB-9 pin 2 is T1OUT (RS-232 out) and pin 3 is R1IN (RS-232 in). The cross above is what makes the UPS output land on R1IN, and T1OUT land on the UPS input.</p>
+
+  <h2>3. Button</h2>
+  <p>One terminal to GPIO12 (silkscreen <code>12</code>). The other terminal to any <code>G</code>. The pull-up is inside the chip. The button counts only while it is closed to ground. Hold it for 10 seconds to clear the Zigbee pairing and reboot. Releasing it earlier does nothing. The BOOT button on the board stays free for flashing. RESET stays free for a hardware restart.</p>
+
+  <h2>4. LED</h2>
+  <p>GPIO22 (silkscreen <code>22</code>) → 330 Ω → longer LED lead (anode). Shorter lead, and the flat on the package, go to any <code>G</code>. The LED lights when the pin is high. It blinks every 0.5 s while the H2 is not on a Zigbee network, and stays on after pairing.</p>
+  <p>The forward voltage is close to the 3.3 V rail, so 330 Ω keeps the current under about 2 mA. That is bright enough for this 20° lamp and easy on the GPIO. If it stays dark, use 220 Ω or 150 Ω, still in series. Do not connect the LED from GPIO22 to ground with no resistor.</p>
+
+  <div class="keep">
+    <h2>5. Before it meets the UPS</h2>
+    <ol>
+      <li>3V3 goes to VCC. 5V has no wire.</li>
+      <li>The meter check in step 2 passed, and the hoods are closed.</li>
+      <li>Utility power is present. Nothing critical is on the UPS output.</li>
+      <li>Plug the cable into the 9120 DB-9 and into the HW-044. Leave the UPS closed.</li>
+    </ol>
+  </div>
+
+  <figure>
+    <img src="ligacao.svg" alt="DevKit wiring to the MAX3232, button, LED, and DB-9">
+    <figcaption>DevKitM-1 to the HW-044, the button, the LED, and the 9120 DB-9.</figcaption>
+  </figure>
+  <figure>
+    <img src="cabo-db9.svg" alt="DB-9 cable, pins 2 and 3 crossed, pin 5 straight">
+    <figcaption>Male-to-male cable. Pins 2 and 3 cross. Pin 5 is straight. Built from an Ethernet patch cable.</figcaption>
+  </figure>
+</body>
+</html>

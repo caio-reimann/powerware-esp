@@ -1,6 +1,6 @@
-# Nobreak Eaton/Powerware 9120 (3000 VA) no Home Assistant.
-# O ESP32-H2 não tem Wi-Fi. A ligação é Zigbee, como end device.
-# O Home Assistant precisa de um coordenador Zigbee permitindo a entrada.
+# Eaton/Powerware 9120 (3000 VA) in Home Assistant.
+# The ESP32-H2 has no Wi-Fi. The link is Zigbee, as an end device.
+# Home Assistant needs a Zigbee coordinator that is allowing joins.
 
 esphome:
   name: powerware-9120
@@ -14,18 +14,24 @@ esp32:
   framework:
     type: esp-idf
 
-# O logger fica na USB nativa (303a:1001). A UART do UPS é outra.
+# The logger stays on the native USB (303a:1001). The UPS UART is a different port.
 logger:
   level: INFO
   hardware_uart: USB_SERIAL_JTAG
   baud_rate: 115200
 
-# End device, não roteador. A placa fica ligada na USB, então não dorme.
+# End device, not a router. The board is USB-powered, so it does not sleep.
 zigbee:
   id: radio_zigbee
   router: false
   sleepy: false
   power_source: DC_SOURCE
+
+# With no network stored, search for 30 s. After that, ESPHome tries again
+# about every 10 min. RESET starts the 30 s search over.
+zigbee_search:
+  zigbee_id: radio_zigbee
+  duration: 30s
 
 external_components:
   - source:
@@ -46,11 +52,11 @@ bcmxcp:
   uart_id: ups_uart
   update_interval: 30s
 
-# Botão momentâneo entre GPIO12 e GND. Dez segundos seguidos apagam o
-# pareamento Zigbee e o H2 reinicia procurando rede.
+# Momentary button between GPIO12 and GND. Holding it for 10 seconds
+# clears the Zigbee pairing and the H2 reboots looking for a network.
 binary_sensor:
   - platform: gpio
-    id: botao_parear
+    id: pair_button
     internal: true
     pin:
       number: GPIO12
@@ -67,63 +73,63 @@ binary_sensor:
     online:
       name: "Online"
     on_battery:
-      name: "Na bateria"
+      name: "On battery"
     low_battery:
-      name: "Bateria baixa"
+      name: "Low battery"
 
 sensor:
   - platform: bcmxcp
     input_voltage:
-      name: "Tensão de entrada"
+      name: "Input voltage"
     output_voltage:
-      name: "Tensão de saída"
+      name: "Output voltage"
     load_percent:
-      name: "Carga"
+      name: "Load"
     battery_charge:
-      name: "Carga da bateria"
+      name: "Battery charge"
     runtime:
-      name: "Autonomia"
+      name: "Runtime"
     nominal_va:
-      name: "Potência nominal"
+      name: "Nominal power"
 
 text_sensor:
   - platform: bcmxcp
     model:
-      name: "Modelo"
+      name: "Model"
     firmware:
       name: "Firmware"
     ups_status:
-      name: "Estado"
+      name: "Status"
     alarms:
-      name: "Alarmes"
+      name: "Alarms"
     link:
-      name: "Enlace serial"
+      name: "Serial link"
 
-# Ações XCP. Cada interruptor dispara o comando e volta a desligado.
-# Desligar e religar espera o atraso abaixo, em segundos.
+# XCP actions. Each switch sends the command and returns to off.
+# Shutdown and restart waits for the delay below, in seconds.
 number:
   - platform: bcmxcp
     shutdown_delay:
-      name: "Atraso para desligar"
+      name: "Shutdown delay"
       mode: BOX
 
-# LED em GPIO22, aceso com nível alto. Pisca a cada 0,5 s sem rede;
-# fica aceso enquanto o end device está pareado.
+# LED on GPIO22, on when the pin is high. Blinks every 0.5 s while unpaired
+# and stays on while the end device is paired.
 switch:
   - platform: gpio
-    id: led_pareamento
+    id: pair_led
     internal: true
     pin: GPIO22
     restore_mode: ALWAYS_OFF
   - platform: bcmxcp
     output_on:
-      name: "Ligar saída"
+      name: "Turn output on"
     output_off:
-      name: "Desligar saída"
+      name: "Turn output off"
     output_off_return:
-      name: "Desligar e religar"
+      name: "Shutdown and restart"
     battery_test:
-      name: "Teste de bateria"
+      name: "Battery test"
 
 interval:
   - interval: 0.5s
@@ -132,6 +138,6 @@ interval:
           condition:
             lambda: return id(radio_zigbee).is_joined();
           then:
-            - switch.turn_on: led_pareamento
+            - switch.turn_on: pair_led
           else:
-            - switch.toggle: led_pareamento
+            - switch.toggle: pair_led

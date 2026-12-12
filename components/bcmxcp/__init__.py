@@ -16,8 +16,8 @@ def _min_interval(config):
     seconds = interval / 1000.0 if isinstance(interval, int) else interval.total_seconds
     if seconds < 15:
         raise cv.Invalid(
-            "O intervalo mínimo é 15s. O 9120 pode levar até 2s para responder, "
-            "e cada leitura pede três blocos XCP."
+            "The minimum interval is 15s. The 9120 may take up to 2s to answer, "
+            "and each poll requests three XCP blocks."
         )
     return config
 
