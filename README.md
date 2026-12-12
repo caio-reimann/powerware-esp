@@ -107,7 +107,7 @@ On the back, with the module label up, the image is mirrored: 3V3 on the right, 
 
 ![DevKitM-1 wiring to the MAX3232, the button, the LED, and the DB-9](docs/ligacao.svg)
 
-![Blue solder face of the male DB-9](docs/cabo-solda.svg)
+![Real DB-9 solder side with the cable wires marked](docs/cabo-real.png)
 
 ![Where each Ethernet wire is soldered](docs/cabo-fios.svg)
 
