@@ -107,7 +107,9 @@ On the back, with the module label up, the image is mirrored: 3V3 on the right, 
 
 ![DevKitM-1 wiring to the MAX3232, the button, the LED, and the DB-9](docs/ligacao.svg)
 
-![DB-9 cable assembly, pins 2, 3, and 5](docs/cabo-db9.svg)
+![Where each Ethernet wire is soldered](docs/cabo-fios.svg)
+
+![DB-9 cable assembly, pins 2 and 3 crossed](docs/cabo-db9.svg)
 
 On the cable, the solder-cup view of the male matches the hole view of the 9120. Wide row up: left to right, 5, 4, 3, 2, 1. Pins 2 and 3 cross between the two males. Pin 5 is straight. Pins 1, 4, 6, 7, 8, and 9 stay empty.
 

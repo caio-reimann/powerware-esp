@@ -72,6 +72,7 @@
   <p class="note">Those TXD and RXD names belong to the module. If the board in hand prints them the other way around, swap only the two signal jumpers. Do not swap 3V3 and GND. The small LED on the HW-044 is the module's own indicator. The pairing LED is the separate 5 mm part on GPIO22.</p>
 
   <h2>2. Serial cable</h2>
+  <p>Hold each male with the solder cups toward you and the wide row on top. The top-left cup is pin 5. The top-right cup is pin 1. Only three cups get wire: 2, 3, and 5.</p>
   <p>Both the HW-044 and the 9120 have a female DB-9, and both transmit on pin 2 and receive on pin 3. The cable crosses 2 and 3. Pin 5 is straight. A straight 2-to-2 cable would tie the two transmitters together.</p>
   <table>
     <thead><tr><th>T568B pair</th><th>Solid wire</th><th>White wire</th></tr></thead>
@@ -109,6 +110,10 @@
     </ol>
   </div>
 
+  <figure>
+    <img src="cabo-fios.svg" alt="Solder cups: orange from module pin 2 to UPS pin 3, green from module pin 3 to UPS pin 2, both whites on pin 5">
+    <figcaption>Solder side. Orange crosses from module cup 2 to UPS cup 3. Green crosses from module cup 3 to UPS cup 2. Both white wires share cup 5 at each end. Cups 1, 4, 6, 7, 8, and 9 stay empty.</figcaption>
+  </figure>
   <figure>
     <img src="ligacao.svg" alt="DevKit wiring to the MAX3232, button, LED, and DB-9">
     <figcaption>DevKitM-1 to the HW-044, the button, the LED, and the 9120 DB-9.</figcaption>
