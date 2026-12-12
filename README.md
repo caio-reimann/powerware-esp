@@ -265,7 +265,7 @@ Turning the output off cuts the load. The battery test takes the UPS off utility
 
 ## Home Assistant
 
-Allow joining on the Zigbee coordinator before powering the H2 for the first time. The firmware, with no network stored yet, starts network steering on its own and looks for a coordinator that is accepting devices. If it finds none, it tries again ten times, one second apart, and then every ten minutes.
+Allow joining on the Zigbee coordinator before powering the H2 for the first time. The firmware, with no network stored yet, starts network steering on its own and looks for a coordinator that is accepting devices. It searches for 30 seconds. After that window, another attempt runs about every 10 minutes. Press RESET on the board to start the 30-second search again.
 
 The role is end device, not router, and the board does not sleep: USB powers the H2 while it reads the UPS. The power source announced in the basic cluster is DC.
 

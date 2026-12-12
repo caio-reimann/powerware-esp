@@ -27,6 +27,12 @@ zigbee:
   sleepy: false
   power_source: DC_SOURCE
 
+# With no network stored, search for 30 s. After that, ESPHome tries again
+# about every 10 min. RESET starts the 30 s search over.
+zigbee_search:
+  zigbee_id: radio_zigbee
+  duration: 30s
+
 external_components:
   - source:
       type: local
