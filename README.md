@@ -109,11 +109,13 @@ On the back, with the module label up, the image is mirrored: 3V3 on the right, 
 
 ![Real DB-9 solder side with the cable wires marked](docs/cabo-real.png)
 
+![Front view of the male pins, wide row on top](docs/cabo-frente.jpg)
+
 ![Where each Ethernet wire is soldered](docs/cabo-fios.svg)
 
 ![DB-9 cable assembly, pins 2 and 3 crossed](docs/cabo-db9.svg)
 
-On the cable, the solder-cup view of the male matches the hole view of the 9120. Wide row up: left to right, 5, 4, 3, 2, 1. Pins 2 and 3 cross between the two males. Pin 5 is straight. Pins 1, 4, 6, 7, 8, and 9 stay empty.
+On the cable, the solder-cup view of the male matches the hole view of the 9120. Wide row up: left to right, 5, 4, 3, 2, 1. The pin face is the reverse of that: pins toward you, wide row up, left to right 1, 2, 3, 4, 5. Pins 2 and 3 cross between the two males. Pin 5 is straight. Pins 1, 4, 6, 7, 8, and 9 stay empty. The UPS transmits on pin 2 and receives on pin 3.
 
 With the cable still unplugged, a continuity meter must find UPS pin 2 to module pin 3, UPS pin 3 to module pin 2, and pin 5 to pin 5. Pin 2 must not conduct to pin 2. Pin 9 must be isolated from 2, 3, and 5 on both ends. The same for pins 1 and 8. Then the cable goes into the UPS with utility present and no critical load.
 

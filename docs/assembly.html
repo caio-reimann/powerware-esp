@@ -72,7 +72,7 @@
   <p class="note">Those TXD and RXD names belong to the module. If the board in hand prints them the other way around, swap only the two signal jumpers. Do not swap 3V3 and GND. The small LED on the HW-044 is the module's own indicator. The pairing LED is the separate 5 mm part on GPIO22.</p>
 
   <h2>2. Serial cable</h2>
-  <p>Hold each male with the solder cups toward you and the wide row on top. The top-left cup is pin 5. The top-right cup is pin 1. Only three cups get wire: 2, 3, and 5.</p>
+  <p>Hold each male with the solder cups toward you and the wide row on top. The top-left cup is pin 5. The top-right cup is pin 1. Only three cups get wire: 2, 3, and 5. Turn the same connector around, pins toward you and the wide row still on top, and the top row reads 1, 2, 3, 4, 5 from left to right. Pin 2 is then the second pin from the left. The wires do not change: orange is still module 2 and UPS 3, green is still module 3 and UPS 2.</p>
   <p>Both the HW-044 and the 9120 have a female DB-9, and both transmit on pin 2 and receive on pin 3. The cable crosses 2 and 3. Pin 5 is straight. A straight 2-to-2 cable would tie the two transmitters together.</p>
   <table>
     <thead><tr><th>T568B pair</th><th>Solid wire</th><th>White wire</th></tr></thead>
@@ -113,6 +113,10 @@
   <figure>
     <img src="cabo-real.png" alt="Real photo of the male DB-9 solder side, with orange, green, and white wires drawn on the holes">
     <figcaption>The connector from the kit, blue side facing you, five holes on top. Orange goes from module hole 2 to UPS hole 3. Green goes from module hole 3 to UPS hole 2. Both white wires share hole 5. Hole 9 stays empty.</figcaption>
+  </figure>
+  <figure>
+    <img src="cabo-frente.jpg" alt="Front view of the male DB-9 pins, wide row on top, orange on module pin 2 and UPS pin 3, green on module pin 3 and UPS pin 2">
+    <figcaption>Pin face, not the solder cups. Wide row up, left to right 1, 2, 3, 4, 5. Orange still joins module pin 2 to UPS pin 3. Green still joins module pin 3 to UPS pin 2. Both whites are pin 5. The UPS transmits on pin 2 and receives on pin 3. The sentence under the photo says that. The small labels on the UPS that call pin 2 RXD and pin 3 TXD are reversed; follow the wire colors.</figcaption>
   </figure>
   <figure>
     <img src="cabo-fios.svg" alt="Solder cups: orange from module pin 2 to UPS pin 3, green from module pin 3 to UPS pin 2, both whites on pin 5">
