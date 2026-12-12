@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1080" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Isometric short DB-9 hood, solder cups</title>
+  <rect width="1400" height="1080" fill="#f4f1ea"/>
+  <text x="36" y="40" font-size="26" font-weight="700" fill="#1c1917">Short hood, open, in isometric</text>
+  <text x="36" y="66" font-size="14" fill="#44403c">Male DB-9 and the short black plastic cover from the 5-piece kit. The lid is lifted so the solder cups stay visible. Wide row on top: 5, 4, 3, 2, 1.</text>
+  <g><polygon points="265.7,612.5 437.2,711.5 268.8,808.7 97.4,709.7" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="265.7,612.5 437.2,711.5 437.2,755.2 265.7,656.2" fill="#27272a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="437.2,711.5 268.8,808.7 268.8,852.4 437.2,755.2" fill="#18181b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="175.3,737.4 243.9,777.0 187.8,809.4 119.2,769.8" fill="#52525b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="175.3,737.4 243.9,777.0 243.9,804.6 175.3,765.0" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="243.9,777.0 187.8,809.4 187.8,837.0 243.9,804.6" fill="#27272a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="945.7,612.5 1117.2,711.5 948.8,808.7 777.4,709.7" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="945.7,612.5 1117.2,711.5 1117.2,755.2 945.7,656.2" fill="#27272a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="1117.2,711.5 948.8,808.7 948.8,852.4 1117.2,755.2" fill="#18181b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="855.3,737.4 923.9,777.0 867.8,809.4 799.2,769.8" fill="#52525b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="855.3,737.4 923.9,777.0 923.9,804.6 855.3,765.0" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="923.9,777.0 867.8,809.4 867.8,837.0 923.9,804.6" fill="#27272a" stroke="#0c0a09" stroke-width="1.2"/></g>
+  <g><path d="M 153.5 805.7 L 153.5 833.7 L 640.0 900" fill="none" stroke="#a8a29e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 833.5 805.7 L 833.5 833.7 L 760.0 900" fill="none" stroke="#a8a29e" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 640 900 H 760" fill="none" stroke="#a8a29e" stroke-width="16" stroke-linecap="round"/>
+<rect x="668" y="888" width="64" height="22" rx="5" fill="#292524"/>
+<text x="700" y="904" text-anchor="middle" font-size="11" fill="#fafaf9">jacket</text></g>
+  <g><path d="M 398.2 599.9 C 458.2 719.9 996.4 707.3 1056.4 587.3" fill="none" stroke="#fb923c" stroke-width="14" stroke-linecap="round"/>
+<path d="M 398.2 599.9 C 458.2 719.9 996.4 707.3 1056.4 587.3" fill="none" stroke="#ffedd5" stroke-width="3" stroke-linecap="round"/>
+<path d="M 376.4 587.3 C 436.4 745.3 1018.2 757.9 1078.2 599.9" fill="none" stroke="#16a34a" stroke-width="14" stroke-linecap="round"/>
+<path d="M 376.4 587.3 C 436.4 745.3 1018.2 757.9 1078.2 599.9" fill="none" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/>
+<path d="M 328.7 558.1 C 388.7 610.1 948.7 610.1 1008.7 558.1" fill="none" stroke="#fff7ed" stroke-width="11" stroke-linecap="round"/>
+<path d="M 328.7 558.1 C 388.7 610.1 948.7 610.1 1008.7 558.1" fill="none" stroke="#ea580c" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 6"/>
+<path d="M 337.7 565.1 C 397.7 639.1 957.7 639.1 1017.7 565.1" fill="none" stroke="#f0fdf4" stroke-width="11" stroke-linecap="round"/>
+<path d="M 337.7 565.1 C 397.7 639.1 957.7 639.1 1017.7 565.1" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 6"/></g>
+  <g><polygon points="290.6,520.2 446.5,610.2 430.9,636.9 275.1,546.9" fill="#d6d3d1" stroke="#44403c" stroke-width="1.2"/>
+<polygon points="290.6,520.2 446.5,610.2 424.7,687.3 312.5,622.5" fill="#fafaf9" stroke="#44403c" stroke-width="1.5"/>
+<polygon points="446.5,610.2 430.9,636.9 409.1,702.5 424.7,687.3" fill="#a8a29e" stroke="#44403c" stroke-width="1.2"/>
+<polygon points="317.9,547.0 423.9,608.2 408.3,661.4 333.5,618.1" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2"/>
+<circle cx="306.2" cy="572.2" r="8" fill="#e7e5e4" stroke="#57534e"/>
+<circle cx="306.2" cy="572.2" r="3.5" fill="#292524"/>
+<circle cx="434.1" cy="646.0" r="8" fill="#e7e5e4" stroke="#57534e"/>
+<circle cx="434.1" cy="646.0" r="3.5" fill="#292524"/>
+<polygon points="970.6,520.2 1126.5,610.2 1110.9,636.9 955.1,546.9" fill="#d6d3d1" stroke="#44403c" stroke-width="1.2"/>
+<polygon points="970.6,520.2 1126.5,610.2 1104.7,687.3 992.5,622.5" fill="#fafaf9" stroke="#44403c" stroke-width="1.5"/>
+<polygon points="1126.5,610.2 1110.9,636.9 1089.1,702.5 1104.7,687.3" fill="#a8a29e" stroke="#44403c" stroke-width="1.2"/>
+<polygon points="997.9,547.0 1103.9,608.2 1088.3,661.4 1013.5,618.1" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="1.2"/>
+<circle cx="986.2" cy="572.2" r="8" fill="#e7e5e4" stroke="#57534e"/>
+<circle cx="986.2" cy="572.2" r="3.5" fill="#292524"/>
+<circle cx="1114.1" cy="646.0" r="8" fill="#e7e5e4" stroke="#57534e"/>
+<circle cx="1114.1" cy="646.0" r="3.5" fill="#292524"/>
+<circle cx="332.7" cy="562.1" r="13.5" fill="#fff7ed" stroke="#c2410c" stroke-width="2.6"/>
+<text x="332.7" y="566.6" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">5</text>
+<circle cx="354.6" cy="574.7" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="354.6" y="579.2" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">4</text>
+<circle cx="376.4" cy="587.3" r="13.5" fill="#16a34a" stroke="#14532d" stroke-width="2.6"/>
+<text x="376.4" y="591.8" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+<circle cx="398.2" cy="599.9" r="13.5" fill="#fb923c" stroke="#9a3412" stroke-width="2.6"/>
+<text x="398.2" y="604.4" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+<circle cx="420.0" cy="612.5" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="420.0" y="617.0" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">1</text>
+<circle cx="343.6" cy="612.1" r="13.5" fill="#fff" stroke="#b91c1c" stroke-width="2.6"/>
+<text x="343.6" y="616.6" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">9</text>
+<circle cx="365.5" cy="624.7" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="365.5" y="629.2" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">8</text>
+<circle cx="387.3" cy="637.3" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="387.3" y="641.8" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">7</text>
+<circle cx="409.1" cy="649.9" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="409.1" y="654.4" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">6</text>
+<circle cx="1012.7" cy="562.1" r="13.5" fill="#fff7ed" stroke="#c2410c" stroke-width="2.6"/>
+<text x="1012.7" y="566.6" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">5</text>
+<circle cx="1034.6" cy="574.7" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="1034.6" y="579.2" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">4</text>
+<circle cx="1056.4" cy="587.3" r="13.5" fill="#fb923c" stroke="#9a3412" stroke-width="2.6"/>
+<text x="1056.4" y="591.8" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+<circle cx="1078.2" cy="599.9" r="13.5" fill="#16a34a" stroke="#14532d" stroke-width="2.6"/>
+<text x="1078.2" y="604.4" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+<circle cx="1100.0" cy="612.5" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="1100.0" y="617.0" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">1</text>
+<circle cx="1023.6" cy="612.1" r="13.5" fill="#fff" stroke="#b91c1c" stroke-width="2.6"/>
+<text x="1023.6" y="616.6" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">9</text>
+<circle cx="1045.5" cy="624.7" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="1045.5" y="629.2" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">8</text>
+<circle cx="1067.3" cy="637.3" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="1067.3" y="641.8" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">7</text>
+<circle cx="1089.1" cy="649.9" r="13.5" fill="#f5f5f4" stroke="#57534e" stroke-width="1.2"/>
+<text x="1089.1" y="654.4" text-anchor="middle" font-size="13" font-weight="700" fill="#44403c">6</text></g>
+  <g><polygon points="278.2,329.3 449.6,428.3 356.1,482.3 184.6,383.3" fill="#52525b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="278.2,329.3 449.6,428.3 449.6,462.8 278.2,363.8" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="449.6,428.3 356.1,482.3 356.1,516.8 449.6,462.8" fill="#27272a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="309.4,344.6 390.4,391.4 334.3,423.8 253.2,377.0" fill="#71717a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="309.4,344.6 390.4,391.4 390.4,412.1 309.4,365.3" fill="#52525b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="390.4,391.4 334.3,423.8 334.3,444.5 390.4,412.1" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="958.2,329.3 1129.6,428.3 1036.1,482.3 864.6,383.3" fill="#52525b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="958.2,329.3 1129.6,428.3 1129.6,462.8 958.2,363.8" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="1129.6,428.3 1036.1,482.3 1036.1,516.8 1129.6,462.8" fill="#27272a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="989.4,344.6 1070.4,391.4 1014.3,423.8 933.2,377.0" fill="#71717a" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="989.4,344.6 1070.4,391.4 1070.4,412.1 989.4,365.3" fill="#52525b" stroke="#0c0a09" stroke-width="1.2"/>
+<polygon points="1070.4,391.4 1014.3,423.8 1014.3,444.5 1070.4,412.1" fill="#3f3f46" stroke="#0c0a09" stroke-width="1.2"/></g>
+  <text x="349.9" y="313.8" text-anchor="middle" font-size="20" font-weight="700" fill="#1c1917">Module end</text>
+<text x="349.9" y="331.8" text-anchor="middle" font-size="13" fill="#44403c">plugs into the HW-044</text>
+<text x="1029.9" y="313.8" text-anchor="middle" font-size="20" font-weight="700" fill="#1c1917">UPS end</text>
+<text x="1029.9" y="331.8" text-anchor="middle" font-size="13" fill="#44403c">plugs into the 9120</text>
+<line x1="332.7" y1="562.1" x2="250.0" y2="530.0" stroke="#9a3412" stroke-width="1.3"/>
+<text x="242.0" y="526.0" text-anchor="end" font-size="13" font-weight="700" fill="#9a3412">both whites</text>
+<line x1="1012.7" y1="562.1" x2="1100.0" y2="530.0" stroke="#9a3412" stroke-width="1.3"/>
+<text x="1108.0" y="526.0" text-anchor="start" font-size="13" font-weight="700" fill="#9a3412">both whites</text>
+<line x1="343.6" y1="612.1" x2="250.0" y2="668.0" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="242.0" y="672.0" text-anchor="end" font-size="13" font-weight="700" fill="#b91c1c">empty</text>
+<line x1="1023.6" y1="612.1" x2="1140.0" y2="668.0" stroke="#b91c1c" stroke-width="1.3"/>
+<text x="1148.0" y="672.0" text-anchor="start" font-size="13" font-weight="700" fill="#b91c1c">empty</text>
+
+<g font-size="14">
+  <rect x="36" y="940" width="1328" height="118" rx="14" fill="#fff" stroke="#1c1917"/>
+  <text x="56" y="968" font-size="16" font-weight="700" fill="#1c1917">Then close the lid with the two long screws</text>
+  <rect x="56" y="984" width="20" height="11" rx="2" fill="#fb923c"/>
+  <text x="86" y="994" fill="#1c1917">Orange crosses, module cup 2 to UPS cup 3.</text>
+  <rect x="56" y="1006" width="20" height="11" rx="2" fill="#16a34a"/>
+  <text x="86" y="1016" fill="#1c1917">Green crosses, module cup 3 to UPS cup 2.</text>
+  <rect x="56" y="1028" width="20" height="11" rx="2" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="86" y="1038" fill="#1c1917">Both white wires share cup 5 on each end.</text>
+  <text x="700" y="994" fill="#1c1917">Cups 1, 4, 6, 7, 8 and 9 stay empty.</text>
+  <text x="700" y="1016" fill="#7f1d1d">Pin 9, lower left, is +8 V to +24 V on the UPS.</text>
+  <text x="700" y="1038" fill="#44403c">Blue and brown pairs stay in the jacket.</text>
+</g>
+
+</svg>
