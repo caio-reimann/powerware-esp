@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1088" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>Montagem do cabo DB-9 com os pinos 2, 3 e 5</title>
+  <rect width="1280" height="1088" fill="#f6f3ec"/>
+  <text x="36" y="40" font-size="24" font-weight="700" fill="#1c1917">Cabo serial: só os pinos 2, 3 e 5</text>
+  <text x="36" y="64" font-size="14" fill="#44403c">Dois machos, fios retos. A vista dos copos de solda é a mesma dos furos do DB-9 fêmea do 9120.</text>
+
+  <defs>
+    <g id="db9">
+      <path d="M8 8 H292 L262 132 H38 Z" fill="#fff" stroke="#1c1917" stroke-width="2"/>
+      <g font-size="14" font-weight="700" text-anchor="middle">
+        <circle cx="46" cy="42" r="16" fill="#e7e5e4" stroke="#1c1917" stroke-width="2"/>
+        <text x="46" y="47" fill="#1c1917">5</text>
+        <circle cx="100" cy="42" r="16" fill="#fafaf9" stroke="#a8a29e" stroke-width="2"/>
+        <text x="100" y="47" fill="#a8a29e">4</text>
+        <circle cx="154" cy="42" r="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="154" y="47" fill="#1e3a8a">3</text>
+        <circle cx="208" cy="42" r="16" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+        <text x="208" y="47" fill="#064e3b">2</text>
+        <circle cx="262" cy="42" r="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="262" y="47" fill="#7f1d1d">1</text>
+        <circle cx="73" cy="98" r="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="73" y="103" fill="#7f1d1d">9</text>
+        <circle cx="127" cy="98" r="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="127" y="103" fill="#7f1d1d">8</text>
+        <circle cx="181" cy="98" r="16" fill="#fafaf9" stroke="#a8a29e" stroke-width="2"/>
+        <text x="181" y="103" fill="#a8a29e">7</text>
+        <circle cx="235" cy="98" r="16" fill="#fafaf9" stroke="#a8a29e" stroke-width="2"/>
+        <text x="235" y="103" fill="#a8a29e">6</text>
+      </g>
+    </g>
+  </defs>
+
+  <text x="48" y="100" font-size="15" font-weight="700" fill="#1c1917">Macho do lado do módulo</text>
+  <text x="48" y="118" font-size="12" fill="#57534e">Copos de solda virados para você. Fileira larga para cima.</text>
+  <use href="#db9" x="48" y="132"/>
+
+  <text x="860" y="100" font-size="15" font-weight="700" fill="#1c1917">Macho do lado do 9120</text>
+  <text x="860" y="118" font-size="12" fill="#57534e">A mesma vista. O fio 2 encontra o copo 2.</text>
+  <use href="#db9" x="860" y="132"/>
+
+  <!-- wires leaving pin 2, 3, 5 downward then across -->
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <path d="M256 174 V276 H1068 V174" stroke="#047857"/>
+    <path d="M202 174 V308 H1014 V174" stroke="#1d4ed8"/>
+    <path d="M94 174 V340 H906 V174" stroke="#1c1917"/>
+  </g>
+  <g font-size="13" font-weight="700">
+    <rect x="500" y="258" width="130" height="18" fill="#f6f3ec"/>
+    <text x="508" y="272" fill="#047857">pino 2 — pino 2</text>
+    <rect x="500" y="290" width="130" height="18" fill="#f6f3ec"/>
+    <text x="508" y="304" fill="#1d4ed8">pino 3 — pino 3</text>
+    <rect x="500" y="322" width="130" height="18" fill="#f6f3ec"/>
+    <text x="508" y="336" fill="#1c1917">pino 5 — pino 5</text>
+  </g>
+
+  <g font-size="13" fill="#1c1917">
+    <rect x="48" y="368" width="14" height="14" rx="7" fill="#d1fae5" stroke="#047857"/>
+    <text x="70" y="380">2 soldado. O UPS transmite por aqui.</text>
+    <rect x="360" y="368" width="14" height="14" rx="7" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="382" y="380">3 soldado. O UPS recebe por aqui.</text>
+    <rect x="700" y="368" width="14" height="14" rx="7" fill="#e7e5e4" stroke="#1c1917"/>
+    <text x="722" y="380">5 soldado. Terra.</text>
+    <rect x="48" y="394" width="14" height="14" rx="7" fill="#fee2e2" stroke="#b91c1c"/>
+    <text x="70" y="406">1, 8 e 9 vazios. O 9 é +8 V a +24 V.</text>
+    <rect x="420" y="394" width="14" height="14" rx="7" fill="#fafaf9" stroke="#a8a29e"/>
+    <text x="442" y="406">4, 6 e 7 vazios. No 700–3000 VA o pino 4 não tem sinal.</text>
+  </g>
+
+  <!-- UPS face -->
+  <rect x="36" y="430" width="740" height="340" rx="14" fill="#fff" stroke="#1c1917"/>
+  <text x="56" y="460" font-size="16" font-weight="700" fill="#1c1917">Furos do 9120, olhando o painel</text>
+  <text x="56" y="480" font-size="12" fill="#57534e">A fileira larga para cima. Os números caem no mesmo lugar dos copos do macho.</text>
+  <use href="#db9" x="56" y="498"/>
+  <text x="380" y="562" font-size="14" fill="#1c1917">Pino 2: segundo furo da direita, fileira de cima.</text>
+  <text x="380" y="588" font-size="14" fill="#1c1917">Pino 3: furo do meio da fileira de cima.</text>
+  <text x="380" y="614" font-size="14" fill="#1c1917">Pino 5: primeiro furo da esquerda, fileira de cima.</text>
+  <text x="380" y="650" font-size="14" fill="#1c1917">Pino 9: primeiro furo da esquerda, fileira de baixo.</text>
+  <text x="380" y="676" font-size="14" fill="#1c1917">Esse furo fica sem contato no cabo.</text>
+  <text x="380" y="712" font-size="13" fill="#57534e">Cabo solto, multímetro em continuidade:</text>
+  <text x="380" y="734" font-size="13" fill="#57534e">2–2, 3–3 e 5–5 conduzem. 2 isolado de 3.</text>
+  <text x="380" y="756" font-size="13" fill="#57534e">9, 1 e 8 isolados de 2, 3 e 5 nas duas pontas.</text>
+
+  <!-- header-only module -->
+  <rect x="796" y="430" width="448" height="340" rx="14" fill="#fff" stroke="#1c1917"/>
+  <text x="816" y="460" font-size="16" font-weight="700" fill="#1c1917">Módulo sem conector DB-9</text>
+  <text x="816" y="480" font-size="12" fill="#57534e">Um macho só, no UPS. Três fios no header RS-232.</text>
+  <g font-size="14">
+    <rect x="816" y="506" width="408" height="52" rx="8" fill="#d1fae5" stroke="#047857"/>
+    <text x="830" y="528" font-weight="700" fill="#1c1917">RIN do módulo</text>
+    <text x="830" y="548" font-size="12" fill="#064e3b">no copo 2</text>
+    <rect x="816" y="570" width="408" height="52" rx="8" fill="#dbeafe" stroke="#1d4ed8"/>
+    <text x="830" y="592" font-weight="700" fill="#1c1917">TOUT do módulo</text>
+    <text x="830" y="612" font-size="12" fill="#1e3a8a">no copo 3</text>
+    <rect x="816" y="634" width="408" height="52" rx="8" fill="#f5f5f4" stroke="#1c1917"/>
+    <text x="830" y="656" font-weight="700" fill="#1c1917">GND do módulo</text>
+    <text x="830" y="676" font-size="12" fill="#44403c">no copo 5</text>
+  </g>
+  <text x="816" y="714" font-size="13" fill="#44403c">Os outros copos ficam vazios.</text>
+  <text x="816" y="738" font-size="13" fill="#44403c">Módulo com DB-9 fêmea: use o cabo</text>
+  <text x="816" y="760" font-size="13" fill="#44403c">macho–macho desenhado acima.</text>
+
+  <text x="36" y="810" font-size="15" font-weight="700" fill="#1c1917">Na bancada</text>
+  <text x="36" y="836" font-size="14" fill="#1c1917">1. Solde 2, 3 e 5.  2. Meça o cabo fora do nobreak.  3. Encaixe com a rede CA presente e sem carga crítica.</text>
+  <text x="36" y="862" font-size="14" fill="#44403c">O pino 3 desliga a saída do 9120 se permanecer em nível RS-232 baixo por mais de 0,4 s com a rede ausente.</text>
+  <text x="36" y="886" font-size="14" fill="#44403c">A UART fica em marca. Cortar a saída é um comando XCP, não um nível preso nesse pino.</text>
+  <text x="36" y="914" font-size="14" fill="#44403c">Cabo blindado: a malha pode ir ao pino 5 numa ponta só. A malha não encosta no pino 9.</text>
+  <text x="36" y="948" font-size="13" fill="#57534e">Pinagem: Powerware 9120 User's Guide, 700–3000 VA, Communication Port Pin Assignment. O guia de 6000 VA muda o pino 4; aqui o pino 4 fica vazio.</text>
+  <text x="36" y="976" font-size="13" fill="#57534e">A numeração desenhada é a face dos furos e o verso de solda do macho. Os dois coincidem, então o macho entra número com número.</text>
+  <text x="36" y="1012" font-size="13" fill="#57534e">O conector do nobreak não se abre. Toda a montagem é no cabo e no módulo.</text>
+  <text x="36" y="1044" font-size="13" fill="#57534e">Cores sugeridas, se o fio permitir: verde no 2, azul no 3, preto no 5.</text>
+</svg>

@@ -1,0 +1,137 @@
+# Nobreak Eaton/Powerware 9120 (3000 VA) no Home Assistant.
+# O ESP32-H2 não tem Wi-Fi. A ligação é Zigbee, como end device.
+# O Home Assistant precisa de um coordenador Zigbee permitindo a entrada.
+
+esphome:
+  name: powerware-9120
+  friendly_name: Powerware 9120
+  min_version: 2026.11.0
+  name_add_mac_suffix: false
+
+esp32:
+  board: esp32-h2-devkitm-1
+  variant: ESP32H2
+  framework:
+    type: esp-idf
+
+# O logger fica na USB nativa (303a:1001). A UART do UPS é outra.
+logger:
+  level: INFO
+  hardware_uart: USB_SERIAL_JTAG
+  baud_rate: 115200
+
+# End device, não roteador. A placa fica ligada na USB, então não dorme.
+zigbee:
+  id: radio_zigbee
+  router: false
+  sleepy: false
+  power_source: DC_SOURCE
+
+external_components:
+  - source:
+      type: local
+      path: components
+
+uart:
+  id: ups_uart
+  tx_pin: GPIO10
+  rx_pin: GPIO11
+  baud_rate: 19200
+  parity: NONE
+  data_bits: 8
+  stop_bits: 1
+  rx_buffer_size: 512
+
+bcmxcp:
+  uart_id: ups_uart
+  update_interval: 30s
+
+# Botão momentâneo entre GPIO12 e GND. Dez segundos seguidos apagam o
+# pareamento Zigbee e o H2 reinicia procurando rede.
+binary_sensor:
+  - platform: gpio
+    id: botao_parear
+    internal: true
+    pin:
+      number: GPIO12
+      inverted: true
+      mode:
+        input: true
+        pullup: true
+    filters:
+      - delayed_on: 10s
+    on_press:
+      - zigbee.factory_reset: radio_zigbee
+
+  - platform: bcmxcp
+    online:
+      name: "Online"
+    on_battery:
+      name: "Na bateria"
+    low_battery:
+      name: "Bateria baixa"
+
+sensor:
+  - platform: bcmxcp
+    input_voltage:
+      name: "Tensão de entrada"
+    output_voltage:
+      name: "Tensão de saída"
+    load_percent:
+      name: "Carga"
+    battery_charge:
+      name: "Carga da bateria"
+    runtime:
+      name: "Autonomia"
+    nominal_va:
+      name: "Potência nominal"
+
+text_sensor:
+  - platform: bcmxcp
+    model:
+      name: "Modelo"
+    firmware:
+      name: "Firmware"
+    ups_status:
+      name: "Estado"
+    alarms:
+      name: "Alarmes"
+    link:
+      name: "Enlace serial"
+
+# Ações XCP. Cada interruptor dispara o comando e volta a desligado.
+# Desligar e religar espera o atraso abaixo, em segundos.
+number:
+  - platform: bcmxcp
+    shutdown_delay:
+      name: "Atraso para desligar"
+      mode: BOX
+
+# LED em GPIO22, aceso com nível alto. Pisca a cada 0,5 s sem rede;
+# fica aceso enquanto o end device está pareado.
+switch:
+  - platform: gpio
+    id: led_pareamento
+    internal: true
+    pin: GPIO22
+    restore_mode: ALWAYS_OFF
+  - platform: bcmxcp
+    output_on:
+      name: "Ligar saída"
+    output_off:
+      name: "Desligar saída"
+    output_off_return:
+      name: "Desligar e religar"
+    battery_test:
+      name: "Teste de bateria"
+
+interval:
+  - interval: 0.5s
+    then:
+      - if:
+          condition:
+            lambda: return id(radio_zigbee).is_joined();
+          then:
+            - switch.turn_on: led_pareamento
+          else:
+            - switch.toggle: led_pareamento
