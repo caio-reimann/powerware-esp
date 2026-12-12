@@ -56,7 +56,7 @@ bool BcmXcp::uart_is_8n1_() const {
 
 void BcmXcp::setup() {
   if (!this->uart_is_8n1_()) {
-    ESP_LOGE(TAG, "A UART do UPS tem de ser 8N1, sem paridade e com 1 stop bit.");
+    ESP_LOGE(TAG, "The UPS UART must be 8N1, no parity, one stop bit.");
     this->mark_failed();
     return;
   }
@@ -65,8 +65,8 @@ void BcmXcp::setup() {
 
 void BcmXcp::dump_config() {
   ESP_LOGCONFIG(TAG, "BCM/XCP Powerware 9120");
-  ESP_LOGCONFIG(TAG, "  UART inicial: %u 8N1", (unsigned) this->parent_->get_baud_rate());
-  ESP_LOGCONFIG(TAG, "  Varredura: 19200, 9600, 4800, 2400, 1200");
+  ESP_LOGCONFIG(TAG, "  Initial UART: %u 8N1", (unsigned) this->parent_->get_baud_rate());
+  ESP_LOGCONFIG(TAG, "  Scan: 19200, 9600, 4800, 2400, 1200");
   LOG_UPDATE_INTERVAL(this);
 }
 
@@ -120,7 +120,7 @@ void BcmXcp::do_set_baud_() {
   const uint32_t baud = kBauds[this->baud_index_];
   this->parent_->set_baud_rate(baud);
   this->parent_->load_settings(false);
-  ESP_LOGI(TAG, "Tentando %u 8N1", (unsigned) baud);
+  ESP_LOGI(TAG, "Trying %u 8N1", (unsigned) baud);
   this->arm_wait_(20, Phase::SEND_BACKOUT);
 }
 
@@ -154,7 +154,7 @@ void BcmXcp::send_current_() {
   this->phase_ = Phase::WAIT_FRAME;
   this->deadline_ = millis() + 2500;
   this->last_byte_ms_ = millis();
-  ESP_LOGD(TAG, "TX comando 0x%02X", (unsigned) this->command_);
+  ESP_LOGD(TAG, "TX command 0x%02X", (unsigned) this->command_);
 }
 
 void BcmXcp::arm_wait_(uint32_t ms, Phase next) {
@@ -206,7 +206,7 @@ void BcmXcp::read_frame_(uint32_t now) {
   while (this->available() > 0 && this->read_byte(&byte)) {
     this->last_byte_ms_ = now;
     if (!this->push_byte_(byte)) {
-      this->fail_attempt_("quadro recusado");
+      this->fail_attempt_("frame rejected");
       return;
     }
     if (this->frame_done_) {
@@ -215,11 +215,11 @@ void BcmXcp::read_frame_(uint32_t now) {
     }
   }
   if (this->frame_pos_ > 0 && (int32_t) (now - this->last_byte_ms_) >= 300) {
-    this->fail_attempt_("intervalo entre bytes");
+    this->fail_attempt_("gap between bytes");
     return;
   }
   if ((int32_t) (now - this->deadline_) >= 0) {
-    this->fail_attempt_("tempo esgotado");
+    this->fail_attempt_("timed out");
   }
 }
 
@@ -288,7 +288,7 @@ bool BcmXcp::push_byte_(uint8_t byte) {
 void BcmXcp::on_frame_() {
   if (this->command_ == kCmdRequestedOnly || this->command_ == kCmdId) {
     if (!this->parse_id_(this->payload_, this->payload_len_)) {
-      this->fail_attempt_("bloco de identificação inválido");
+      this->fail_attempt_("invalid identification block");
       return;
     }
     this->hunt_ = false;
@@ -296,7 +296,7 @@ void BcmXcp::on_frame_() {
     this->fail_count_ = 0;
     this->active_baud_ = kBauds[this->baud_index_];
     this->publish_identity_();
-    ESP_LOGI(TAG, "UPS identificado a %u 8N1: %s", (unsigned) this->active_baud_, this->model_);
+    ESP_LOGI(TAG, "UPS identified at %u 8N1: %s", (unsigned) this->active_baud_, this->model_);
     this->command_ = 0x40;
     this->attempt_ = 0;
     this->send_current_();
@@ -342,13 +342,13 @@ void BcmXcp::on_frame_() {
 
 void BcmXcp::fail_attempt_(const char *why) {
   if (this->action_in_flight_) {
-    ESP_LOGW(TAG, "Ação %s: %s", action_name_(action_code_(this->pending_action_)), why);
+    ESP_LOGW(TAG, "Action %s: %s", action_name_(action_code_(this->pending_action_)), why);
     this->action_in_flight_ = false;
     this->pending_action_ = UpsAction::NONE;
     this->phase_ = Phase::IDLE;
     return;
   }
-  ESP_LOGW(TAG, "Comando 0x%02X: %s (tentativa %u)", (unsigned) this->command_, why,
+  ESP_LOGW(TAG, "Command 0x%02X: %s (attempt %u)", (unsigned) this->command_, why,
            (unsigned) this->attempt_ + 1u);
   this->attempt_++;
   if (this->attempt_ < kMaxAttempts) {
@@ -363,7 +363,7 @@ void BcmXcp::fail_attempt_(const char *why) {
   }
   if (this->identified_ && this->command_ == 0x40) {
     this->command_list_known_ = false;
-    ESP_LOGW(TAG, "Sem lista de comandos. Ações oferecidas: ligar, desligar, desligar e religar, teste de bateria.");
+    ESP_LOGW(TAG, "No command list. Offered actions: output on, output off, shutdown and restart, battery test.");
     this->command_ = kCmdMeter;
     this->send_current_();
     return;
@@ -379,7 +379,7 @@ void BcmXcp::next_baud_() {
   this->baud_index_++;
   if (this->baud_index_ >= kBaudCount) {
     this->baud_index_ = 0;
-    ESP_LOGW(TAG, "Nenhuma baud rate respondeu. Nova varredura em 5 s.");
+    ESP_LOGW(TAG, "No baud rate answered. Scanning again in 5 s.");
     this->arm_wait_(5000, Phase::SET_BAUD);
     return;
   }
@@ -391,7 +391,7 @@ void BcmXcp::on_poll_failed_() {
   this->status_set_warning();
   this->publish_down_();
   if (this->fail_count_ >= 3) {
-    ESP_LOGW(TAG, "Ligação XCP perdida. Nova varredura de baud.");
+    ESP_LOGW(TAG, "XCP link lost. Scanning baud rates again.");
     this->begin_hunt_();
     return;
   }
@@ -412,7 +412,7 @@ bool BcmXcp::parse_id_(const uint8_t *data, size_t len) {
   char firmware[sizeof(this->firmware_)];
   size_t used = 0;
   firmware[0] = '\0';
-  static const char *const kCpu[] = {"painel", "inversor", "retificador", "rede", "display"};
+  static const char *const kCpu[] = {"panel", "inverter", "rectifier", "mains", "display"};
   for (uint8_t cpu = 0; cpu < ncpu; cpu++) {
     const uint8_t minor = data[i++];
     const uint8_t major = data[i++];
@@ -436,7 +436,7 @@ bool BcmXcp::parse_id_(const uint8_t *data, size_t len) {
     firmware[used] = '\0';
   }
   if (used == 0) {
-    snprintf(firmware, sizeof(firmware), "desconhecido");
+    snprintf(firmware, sizeof(firmware), "unknown");
   }
   snprintf(this->firmware_, sizeof(this->firmware_), "%s", firmware);
 
@@ -489,7 +489,7 @@ bool BcmXcp::parse_id_(const uint8_t *data, size_t len) {
   }
   this->model_[model_len] = '\0';
   if (model_len == 0) {
-    snprintf(this->model_, sizeof(this->model_), "desconhecido");
+    snprintf(this->model_, sizeof(this->model_), "unknown");
   }
 
   this->meter_map_len_ = 0;
@@ -520,7 +520,7 @@ bool BcmXcp::parse_id_(const uint8_t *data, size_t len) {
   memcpy(this->alarm_map_, data + i, alarm_store);
   this->alarm_map_len_ = alarm_store;
 
-  ESP_LOGD(TAG, "ID fases=%u mapa_medidores=%u mapa_alarmes=%u VA=%u", (unsigned) this->phases_,
+  ESP_LOGD(TAG, "ID phases=%u meter_map=%u alarm_map=%u VA=%u", (unsigned) this->phases_,
            (unsigned) meter_bytes, (unsigned) alarm_bytes, (unsigned) this->nominal_va_value_);
   return true;
 }
@@ -592,10 +592,10 @@ void BcmXcp::publish_identity_() {
 
 void BcmXcp::publish_down_() {
   if (this->status_text_ != nullptr) {
-    this->status_text_->publish_state("sem comunicação");
+    this->status_text_->publish_state("no communication");
   }
   if (this->alarms_text_ != nullptr) {
-    this->alarms_text_->publish_state("sem comunicação");
+    this->alarms_text_->publish_state("no communication");
   }
   this->publish_sensor_(this->input_voltage_, false, 0);
   this->publish_sensor_(this->output_voltage_, false, 0);
@@ -608,73 +608,73 @@ const char *BcmXcp::status_phrase_(uint8_t overall) {
   // XCP Rev C1 §5.5.1 byte 1. Unknown codes use the high nibble, as the spec asks.
   switch (overall) {
     case 0xF0:
-      return "na bateria";
+      return "on battery";
     case 0xE0:
-      return "sobrecarga na saída";
+      return "output overload";
     case 0xD0:
-      return "sobrecarga do retificador";
+      return "rectifier overload";
     case 0x90:
-      return "inversor subindo";
+      return "inverter coming up";
     case 0x80:
-      return "sincronizando com o bypass";
+      return "synchronizing with bypass";
     case 0x70:
-      return "retificador subindo";
+      return "rectifier coming up";
     case 0x64:
-      return "bypass de manutenção";
+      return "maintenance bypass";
     case 0x63:
-      return "em redução (buck)";
+      return "buck";
     case 0x62:
-      return "em elevação (boost)";
+      return "boost";
     case 0x61:
-      return "em elevação dupla";
+      return "double boost";
     case 0x60:
-      return "em bypass";
+      return "on bypass";
     case 0x51:
-      return "modo de alta eficiência";
+      return "high efficiency mode";
     case 0x50:
       return "normal";
     case 0x40:
-      return "alimentando a carga";
+      return "supplying the load";
     case 0x30:
-      return "ligado";
+      return "on";
     case 0x21:
-      return "tomada aberta";
+      return "outlet open";
     case 0x20:
-      return "disjuntor de saída aberto";
+      return "output breaker open";
     case 0x11:
-      return "falha de módulo";
+      return "module failure";
     case 0x10:
-      return "desligado";
+      return "off";
     default:
       break;
   }
   switch (overall & 0xF0) {
     case 0xF0:
-      return "na bateria";
+      return "on battery";
     case 0xE0:
-      return "sobrecarga na saída";
+      return "output overload";
     case 0xD0:
-      return "sobrecarga do retificador";
+      return "rectifier overload";
     case 0x90:
-      return "inversor subindo";
+      return "inverter coming up";
     case 0x80:
-      return "sincronizando com o bypass";
+      return "synchronizing with bypass";
     case 0x70:
-      return "retificador subindo";
+      return "rectifier coming up";
     case 0x60:
-      return "em bypass ou buck/boost";
+      return "on bypass or buck/boost";
     case 0x50:
       return "normal";
     case 0x40:
-      return "alimentando a carga";
+      return "supplying the load";
     case 0x30:
-      return "ligado";
+      return "on";
     case 0x20:
-      return "saída aberta";
+      return "output open";
     case 0x10:
-      return "desligado";
+      return "off";
     default:
-      return "estado desconhecido";
+      return "unknown status";
   }
 }
 
@@ -682,53 +682,53 @@ const char *BcmXcp::alarm_name_(unsigned index) {
   // Names follow the public alarm numbers in bcmxcp.h / XCP Rev C1 §5.2.1.2.
   switch (index) {
     case 0:
-      return "inversor CA alta";
+      return "inverter AC high";
     case 1:
-      return "inversor CA baixa";
+      return "inverter AC low";
     case 2:
-      return "inversor fora de frequência";
+      return "inverter frequency out of range";
     case 6:
-      return "entrada CA alta";
+      return "input AC high";
     case 7:
-      return "entrada CA baixa";
+      return "input AC low";
     case 8:
-      return "entrada fora de frequência";
+      return "input frequency out of range";
     case 9:
-      return "saída CA alta";
+      return "output AC high";
     case 10:
-      return "saída CA baixa";
+      return "output AC low";
     case 11:
-      return "saída fora de frequência";
+      return "output frequency out of range";
     case 12:
-      return "desligamento de emergência remoto";
+      return "remote emergency shutdown";
     case 25:
-      return "sobrecarga na saída";
+      return "output overload";
     case 55:
-      return "desligamento iminente";
+      return "shutdown imminent";
     case 56:
-      return "bateria baixa";
+      return "low battery";
     case 57:
-      return "falha da rede";
+      return "utility failure";
     case 58:
-      return "curto na saída";
+      return "output short";
     case 59:
-      return "rede ausente";
+      return "utility not present";
     case 149:
-      return "bateria precisa de serviço";
+      return "battery needs service";
     case 168:
-      return "na bateria";
+      return "on battery";
     case 169:
-      return "em bypass";
+      return "on bypass";
     case 174:
-      return "desligamento por bateria baixa";
+      return "low battery shutdown";
     case 191:
-      return "teste de bateria falhou";
+      return "battery test failed";
     case 199:
-      return "baterias desconectadas";
+      return "batteries disconnected";
     case 206:
-      return "desligamento automático pendente";
+      return "automatic shutdown pending";
     case 239:
-      return "UPS desligado";
+      return "UPS off";
     default:
       return nullptr;
   }
@@ -740,7 +740,7 @@ void BcmXcp::collect_alarms_(char *out, size_t out_len, bool *on_battery, bool *
   }
   out[0] = '\0';
   if (this->alarm_map_len_ == 0) {
-    snprintf(out, out_len, "mapa de alarmes ausente");
+    snprintf(out, out_len, "alarm map missing");
     return;
   }
   size_t used = 0;
@@ -753,7 +753,7 @@ void BcmXcp::collect_alarms_(char *out, size_t out_len, bool *on_battery, bool *
       }
       if (data_index >= this->alarm_len_) {
         if (!any) {
-          snprintf(out, out_len, "bloco de alarmes curto");
+          snprintf(out, out_len, "alarm block short");
         }
         return;
       }
@@ -773,7 +773,7 @@ void BcmXcp::collect_alarms_(char *out, size_t out_len, bool *on_battery, bool *
       if (name != nullptr) {
         snprintf(piece, sizeof(piece), "%s [%u]", name, alarm);
       } else {
-        snprintf(piece, sizeof(piece), "alarme %u", alarm);
+        snprintf(piece, sizeof(piece), "alarm %u", alarm);
       }
       const size_t piece_len = strlen(piece);
       if (used + piece_len + 2 >= out_len) {
@@ -794,7 +794,7 @@ void BcmXcp::collect_alarms_(char *out, size_t out_len, bool *on_battery, bool *
     }
   }
   if (!any) {
-    snprintf(out, out_len, "nenhum");
+    snprintf(out, out_len, "none");
   }
 }
 
@@ -895,15 +895,15 @@ uint8_t BcmXcp::action_code_(UpsAction action) {
 const char *BcmXcp::action_name_(uint8_t command) {
   switch (command) {
     case 0x89:
-      return "ligar saída";
+      return "turn output on";
     case 0x8A:
-      return "desligar e religar";
+      return "shutdown and restart";
     case 0x8B:
-      return "desligar saída";
+      return "turn output off";
     case 0xB1:
-      return "teste de bateria";
+      return "battery test";
     default:
-      return "comando";
+      return "command";
   }
 }
 
@@ -911,21 +911,21 @@ const char *BcmXcp::ack_phrase_(uint8_t ack) {
   // XCP Rev C1 §4.4.1.
   switch (ack) {
     case 0x31:
-      return "aceito";
+      return "accepted";
     case 0x32:
-      return "não implementado";
+      return "not implemented";
     case 0x33:
-      return "ocupado";
+      return "busy";
     case 0x34:
-      return "não reconhecido";
+      return "unrecognized";
     case 0x35:
-      return "parâmetro fora da faixa";
+      return "parameter out of range";
     case 0x36:
-      return "parâmetro inválido";
+      return "invalid parameter";
     case 0x37:
-      return "aceito com ajuste";
+      return "accepted with adjustment";
     default:
-      return "resposta desconhecida";
+      return "unknown response";
   }
 }
 
@@ -946,20 +946,20 @@ void BcmXcp::set_shutdown_delay(uint16_t seconds) {
 void BcmXcp::request_action(UpsAction action) {
   const uint8_t command = action_code_(action);
   if (!this->identified_ || this->is_failed()) {
-    ESP_LOGW(TAG, "Ação %s recusada: UPS sem enlace", action_name_(command));
+    ESP_LOGW(TAG, "Action %s refused: UPS link is down", action_name_(command));
     return;
   }
   if (!this->action_allowed_(command)) {
-    ESP_LOGW(TAG, "Ação %s recusada: o UPS não anunciou o comando 0x%02X", action_name_(command),
+    ESP_LOGW(TAG, "Action %s refused: the UPS did not advertise command 0x%02X", action_name_(command),
              (unsigned) command);
     return;
   }
   if (this->pending_action_ != UpsAction::NONE) {
-    ESP_LOGW(TAG, "Ação %s recusada: outra ação está em curso", action_name_(command));
+    ESP_LOGW(TAG, "Action %s refused: another action is in progress", action_name_(command));
     return;
   }
   this->pending_action_ = action;
-  ESP_LOGI(TAG, "Ação %s na fila", action_name_(command));
+  ESP_LOGI(TAG, "Action %s queued", action_name_(command));
 }
 
 void BcmXcp::begin_action_() {
@@ -969,7 +969,7 @@ void BcmXcp::begin_action_() {
   frame[6] = checksum_(frame, 6);
   this->write_array(frame, sizeof(frame));
   this->flush();
-  ESP_LOGD(TAG, "TX autorização da ação");
+  ESP_LOGD(TAG, "TX action authorization");
   this->arm_wait_(500, Phase::SEND_ACTION);
 }
 
@@ -983,12 +983,12 @@ void BcmXcp::send_action_frame_() {
   if (command == 0x8A) {
     frame[n++] = (uint8_t) (this->shutdown_delay_ & 0xFF);
     frame[n++] = (uint8_t) ((this->shutdown_delay_ >> 8) & 0xFF);
-    ESP_LOGI(TAG, "TX desligar e religar em %u s", (unsigned) this->shutdown_delay_);
+    ESP_LOGI(TAG, "TX shutdown and restart in %u s", (unsigned) this->shutdown_delay_);
   } else if (command == 0xB1) {
     // XCP Rev C1 §6.2.1 example, the same pair NUT sends: 10 s then 30 s.
     frame[n++] = 10;
     frame[n++] = 30;
-    ESP_LOGI(TAG, "TX teste de bateria, 10 s e depois 30 s");
+    ESP_LOGI(TAG, "TX battery test, 10 s then 30 s");
   } else {
     ESP_LOGI(TAG, "TX %s", action_name_(command));
   }
@@ -1010,9 +1010,9 @@ void BcmXcp::finish_action_() {
   const uint8_t ack = this->payload_len_ > 0 ? this->payload_[0] : 0;
   const uint8_t command = action_code_(this->pending_action_);
   if (ack == 0x31 || ack == 0x37) {
-    ESP_LOGI(TAG, "Ação %s: %s", action_name_(command), ack_phrase_(ack));
+    ESP_LOGI(TAG, "Action %s: %s", action_name_(command), ack_phrase_(ack));
   } else {
-    ESP_LOGW(TAG, "Ação %s: %s (0x%02X)", action_name_(command), ack_phrase_(ack), (unsigned) ack);
+    ESP_LOGW(TAG, "Action %s: %s (0x%02X)", action_name_(command), ack_phrase_(ack), (unsigned) ack);
   }
   this->action_in_flight_ = false;
   this->pending_action_ = UpsAction::NONE;
@@ -1023,13 +1023,13 @@ void BcmXcp::store_command_list_() {
   memset(this->command_bits_, 0, sizeof(this->command_bits_));
   this->command_list_known_ = false;
   if (this->payload_len_ < 2) {
-    ESP_LOGW(TAG, "Lista de comandos curta");
+    ESP_LOGW(TAG, "Command list is short");
     return;
   }
   const uint8_t count = this->payload_[0];
   const uint8_t entry = this->payload_[1];
   if (entry != 1 || (size_t) count + 2 > this->payload_len_) {
-    ESP_LOGW(TAG, "Lista de comandos inesperada (n=%u, passo=%u, bytes=%u)", (unsigned) count, (unsigned) entry,
+    ESP_LOGW(TAG, "Unexpected command list (n=%u, step=%u, bytes=%u)", (unsigned) count, (unsigned) entry,
              (unsigned) this->payload_len_);
     return;
   }
@@ -1038,7 +1038,7 @@ void BcmXcp::store_command_list_() {
     this->command_bits_[command >> 3] |= (uint8_t) (1u << (command & 7));
   }
   this->command_list_known_ = true;
-  ESP_LOGI(TAG, "Lista de comandos: %u entradas", (unsigned) count);
+  ESP_LOGI(TAG, "Command list: %u entries", (unsigned) count);
   this->log_command_list_();
 }
 
@@ -1052,9 +1052,9 @@ void BcmXcp::log_command_list_() const {
     }
     const bool exposed = command == 0x89 || command == 0x8A || command == 0x8B || command == 0xB1;
     if (exposed) {
-      ESP_LOGI(TAG, "Comando 0x%02X anunciado: %s", command, action_name_((uint8_t) command));
+      ESP_LOGI(TAG, "Command 0x%02X advertised: %s", command, action_name_((uint8_t) command));
     } else {
-      ESP_LOGI(TAG, "Comando 0x%02X anunciado, sem ação neste firmware", command);
+      ESP_LOGI(TAG, "Command 0x%02X advertised, no action in this firmware", command);
     }
   }
 }

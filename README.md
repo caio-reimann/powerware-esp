@@ -1,209 +1,272 @@
-# Powerware 9120 no Home Assistant, via ESP32-H2
+# Powerware 9120 in Home Assistant, through an ESP32-H2
 
-Nobreak Eaton/Powerware 9120 de 3000 VA (3 kVA) ligado pela porta serial RS-232 a um ESP32-H2, e publicado no Home Assistant pelo ESPHome.
+An Eaton/Powerware 9120 3000 VA (3 kVA) UPS, read over RS-232 by an ESP32-H2 and published to Home Assistant with ESPHome.
 
-O ESP32-H2 não tem Wi-Fi. O transporte é Zigbee, no papel de end device. O Home Assistant precisa de um coordenador Zigbee (a integração Zigbee do Home Assistant, ou outro coordenador já ligado a ele) com a permissão de entrada aberta. O rádio do H2 é um só: esta configuração não usa OpenThread.
+The ESP32-H2 has no Wi-Fi. The transport is Zigbee, as an end device. Home Assistant needs a Zigbee coordinator (the Home Assistant Zigbee integration, or another coordinator already attached to it) with joining allowed. The H2 has one radio: this setup does not use OpenThread.
 
-O módulo da placa, na foto do invólucro, está marcado **ESP32-H2-MINI-1**. É o módulo da placa de desenvolvimento ESP32-H2-DevKitM-1. A USB que enumerou neste computador é a USB nativa do chip (`303a:1001`, revisão de descritor `1.02`, porta `/dev/ttyACM0`). Esse descritor também é usado pelos ESP32-C5, C6, C61 e P4; a marcação do invólucro é o que fixa o alvo em `esp32h2`. O `esptool chip-id` ainda não foi lido: a porta serial não estava acessível e nada foi gravado.
+The module on the board, marked on the shield in the bench photo, is **ESP32-H2-MINI-1**. That is the module on the ESP32-H2-DevKitM-1 development board. The USB that enumerated on this computer is the chip's native USB (`303a:1001`, descriptor revision `1.02`, port `/dev/ttyACM0`). That descriptor is also used by the ESP32-C5, C6, C61, and P4; the marking on the shield is what fixes the target as `esp32h2`.
 
-## Peças
+## Parts
 
-- Placa com o módulo Espressif ESP32-H2-MINI-1 (DevKitM-1).
-- Módulo MAX3232 já comprado. A placa do módulo já traz os capacitores da bomba de carga. Não é preciso soldar um MAX3232 solto nem acrescentar capacitores.
-- Cabo ou fios só com os pinos 2, 3 e 5 do DB-9. Um cabo de 9 pinos inteiro também liga o pino 9, e esse pino não pode entrar no módulo.
-- Fonte USB para o H2, na mesma porta USB nativa que já está ligada.
-- Coordenador Zigbee no Home Assistant, no alcance do rádio do H2.
-- Botão momentâneo, normalmente aberto.
-- LED comum e um resistor de 330 Ω a 1 kΩ em série.
+- Board with the Espressif ESP32-H2-MINI-1 module (DevKitM-1).
+- A MAX3232 module. The module board already has the charge-pump capacitors. Do not solder a loose MAX3232 or add capacitors.
+- Cable or wires with only DB-9 pins 2, 3, and 5. A full 9-pin cable also connects pin 9, and that pin must not enter the module.
+- A USB supply for the H2, on the same native USB port that is already connected.
+- A Zigbee coordinator in Home Assistant, within range of the H2 radio.
+- A momentary pushbutton, normally open.
+- A plain LED and a series resistor of 330 Ω to 1 kΩ.
 
-O chip MAX3232 aceita alimentação de 3,0 V a 5,5 V. O ESP32-H2 é 3,3 V e não tolera 5 V nos GPIO. Alimente o módulo pelo pino **3V3** da DevKit. Se o módulo tiver jumper 3,3 V / 5 V, deixe em 3,3 V.
+The MAX3232 accepts 3.0 V to 5.5 V. The ESP32-H2 is 3.3 V and does not tolerate 5 V on a GPIO. Power the module from the DevKit **3V3** pin. If the module has a 3.3 V / 5 V jumper, leave it at 3.3 V.
 
-## Porta serial do 9120
+## 9120 serial port
 
-Fonte: *Powerware 9120 User's Guide, 700–3000 VA*, tabela *Communication Port Pin Assignment* (o guia de 700 a 3000 VA; o de 6000 VA muda o pino 4). O conector documentado é um DB-9 fêmea no painel traseiro. Esse guia não descreve um conector RJ para a serial, e este repositório não inventa pinagem RJ. O X-Slot é para placa opcional (SNMP ou relés), não é a porta RS-232 usada aqui.
+Source: *Powerware 9120 User's Guide, 700–3000 VA*, table *Communication Port Pin Assignment* (the 700 to 3000 VA guide; the 6000 VA guide changes pin 4). The documented connector is a female DB-9 on the rear panel. That guide does not describe an RJ connector for the serial port, and this repository does not invent an RJ pinout. The X-Slot is for an optional card (SNMP or relays). It is not the RS-232 port used here.
 
-A USB do nobreak e o DB-9 não funcionam ao mesmo tempo, segundo o mesmo guia.
+The UPS USB port and the DB-9 do not work at the same time, according to the same guide.
 
-| Pino | Nome no guia | Função | Sentido, a partir do UPS |
+| Pin | Name in the guide | Function | Direction, from the UPS |
 | --- | --- | --- | --- |
-| 1 | Low Batt | contato de bateria baixa | saída |
-| 2 | RxD | transmite para o equipamento externo | saída |
-| 3 | TxD | recebe do equipamento externo | entrada |
-| 4 | — | sem ligação | — |
-| 5 | GND | terra de sinal | — |
-| 6 | — | sem ligação | — |
-| 7 | — | sem ligação | — |
-| 8 | AC Fail | contato de falha da rede | saída |
-| 9 | Power Source | +8 V a +24 V | saída |
+| 1 | Low Batt | low-battery contact | output |
+| 2 | RxD | transmits to the external equipment | output |
+| 3 | TxD | receives from the external equipment | input |
+| 4 | — | no connection | — |
+| 5 | GND | signal ground | — |
+| 6 | — | no connection | — |
+| 7 | — | no connection | — |
+| 8 | AC Fail | utility-failure contact | output |
+| 9 | Power Source | +8 V to +24 V | output |
 
-Só os pinos 2, 3 e 5 entram no MAX3232. Os pinos 1 e 8 são contatos de relé, não são RS-232. O pino 9 é uma fonte de +8 V a +24 V.
+Only pins 2, 3, and 5 go into the MAX3232. Pins 1 and 8 are relay contacts, not RS-232. Pin 9 is a +8 V to +24 V supply.
 
-O pino 3 tem uma segunda função, escrita no guia: nível RS-232 baixo por mais de 0,4 s, na ausência da rede CA, desliga a saída até a rede voltar (*Conditional Power Off*). A UART fica em repouso em marca. O desligamento pelo protocolo é um comando explícito, descrito em Ações, e não acontece pelo pino parado. Antes de confiar na ligação, teste com a rede presente e sem carga crítica.
+Pin 3 has a second function, written in the guide: an RS-232 low level for more than 0.4 s, while utility power is absent, turns the output off until utility returns (*Conditional Power Off*). The UART idles at mark. Turning the output off through the protocol is an explicit command, described under Actions, and does not happen because the pin sits idle. Before trusting the wiring, test with utility present and no critical load.
 
-Tudo isso se faz pelo conector externo. Não abra o nobreak.
+All of this is done on the external connector. Do not open the UPS.
 
-## Ligação do módulo MAX3232
+## MAX3232 wiring
 
-O lado TTL do módulo, na serigrafia mais comum:
+The TTL side of the module, on the most common silkscreen:
 
-| Pino do módulo | Liga em |
+| Module pin | Connects to |
 | --- | --- |
-| VCC | 3V3 da DevKitM-1 (header J1). Não use o pino 5V. |
-| GND | GND da DevKit, e também ao pino 5 do DB-9 do UPS |
-| RXD | GPIO10 da DevKit (TX da UART). É entrada TTL do módulo: recebe o que o ESP envia. |
-| TXD | GPIO11 da DevKit (RX da UART). É saída TTL do módulo: entrega o que veio do UPS. |
+| VCC | 3V3 on the DevKitM-1 (header J1). Do not use the 5V pin. |
+| GND | GND on the DevKit, and also DB-9 pin 5 on the UPS |
+| RXD | DevKit GPIO10 (UART TX). TTL input of the module: it receives what the ESP sends. |
+| TXD | DevKit GPIO11 (UART RX). TTL output of the module: it delivers what came from the UPS. |
 
-GPIO10 e GPIO11 estão no header J3 da ESP32-H2-DevKitM-1, marcados `10` e `11`. Foram escolhidos porque não são pinos de boot (GPIO8, GPIO9, GPIO2, GPIO3, GPIO25), não são a USB nativa (GPIO26 D− e GPIO27 D+) e não são a UART0 de console (GPIO24 TX e GPIO23 RX, ligados à ponte USB-UART da outra porta USB).
+GPIO10 and GPIO11 are on header J3 of the ESP32-H2-DevKitM-1, marked `10` and `11`. They were chosen because they are not boot pins (GPIO8, GPIO9, GPIO2, GPIO3, GPIO25), not the native USB (GPIO26 D− and GPIO27 D+), and not the console UART0 (GPIO24 TX and GPIO23 RX, wired to the USB-UART bridge on the other USB port).
 
-Se o módulo só tiver um header do lado RS-232, em vez de DB-9:
+If the module only has a header on the RS-232 side, instead of a DB-9:
 
-| Lado RS-232 do módulo | Pino do DB-9 do UPS |
+| RS-232 side of the module | UPS DB-9 pin |
 | --- | --- |
-| RX, entrada do MAX3232 (RIN) | 2 (saída do UPS) |
-| TX, saída do MAX3232 (TOUT) | 3 (entrada do UPS) |
+| RX, MAX3232 input (RIN) | 2 (UPS output) |
+| TX, MAX3232 output (TOUT) | 3 (UPS input) |
 | GND | 5 |
 
-Se o módulo tiver DB-9 fêmea, o nobreak também tem DB-9 fêmea. O cabo precisa de pinos machos nas duas pontas, e só conduz 2, 3 e 5, um para um:
+If the module has a female DB-9, the UPS also has a female DB-9. The cable needs male pins on both ends, and it carries only 2, 3, and 5, straight through:
 
-- pino 2 do UPS → pino 2 do módulo
-- pino 3 do UPS → pino 3 do módulo
-- pino 5 do UPS → pino 5 do módulo
+- UPS pin 2 → module pin 2
+- UPS pin 3 → module pin 3
+- UPS pin 5 → module pin 5
 
-Isso vale para o módulo cuja entrada RS-232 está no pino 2 e a saída no pino 3, que é a ligação usual desses módulos. Se a serigrafia do seu módulo disser o contrário, siga a direção do sinal (saída do UPS no pino 2 entra no RIN; a saída TOUT entra no pino 3 do UPS), não só o número impresso.
+That matches a module whose RS-232 input is on pin 2 and whose output is on pin 3, which is the usual wiring of these modules. If your module's silkscreen says the opposite, follow the signal direction (the UPS output on pin 2 enters RIN; TOUT enters UPS pin 3), not only the printed number.
 
-## Botão de pareamento e LED
+## Pairing button and LED
 
-Os dois ficam no mesmo header J3, abaixo da UART. GPIO12 e GPIO22 também ficam fora dos pinos de boot, da USB nativa e da UART0. O botão BOOT da placa continua só para a gravação.
+Both sit on the same J3 header, below the UART. GPIO12 and GPIO22 are also outside the boot pins, the native USB, and UART0. The board BOOT button stays for flashing only.
 
-| Peça | Liga em |
+| Part | Connects to |
 | --- | --- |
-| Um terminal do botão | GPIO12, serigrafia `12` |
-| Outro terminal do botão | qualquer pino `G` |
-| Resistor (330 Ω a 1 kΩ) e anodo do LED | GPIO22, serigrafia `22` |
-| Catodo do LED | qualquer pino `G` |
+| One button terminal | GPIO12, silkscreen `12` |
+| The other button terminal | any `G` pin |
+| Resistor (330 Ω to 1 kΩ) and LED anode | GPIO22, silkscreen `22` |
+| LED cathode | any `G` pin |
 
-O pull-up é interno. O botão só conta quando fecha para o terra. Segurar por 10 segundos seguidos apaga o pareamento Zigbee e reinicia o H2, que volta a procurar um coordenador com a entrada aberta. Soltar antes dos 10 segundos não faz nada.
+The pull-up is internal. The button counts only when it closes to ground. Holding it for 10 seconds straight clears the Zigbee pairing and reboots the H2, which looks again for a coordinator that is allowing joins. Releasing it before 10 seconds does nothing.
 
-O LED acende com nível alto. Troca de estado a cada 0,5 s enquanto o end device não está na rede. Quando o pareamento completa, fica aceso sem piscar.
+The LED is on at a high level. It changes state every 0.5 s while the end device is not on a network. When pairing completes, it stays on without blinking.
 
-## Esquemas
+## Diagrams
 
-A placa da bancada, olhada de frente com o módulo para cima e os USB para baixo, tem o **3V3** no primeiro pino da esquerda. Na coluna da direita, logo abaixo de RX, estão **10** e **11** (UART), depois **12** (botão ao terra) e **22** (LED com resistor ao terra). O terra mais curto até o MAX3232 é o **G** do topo dessa coluna. O botão e o LED podem usar qualquer outro `G`. O **5V** é o penúltimo pino da esquerda, acima do G de baixo, ao lado do conector UART: fica sem fio. O conector da direita, marcado USB, é a USB nativa. O da esquerda, marcado UART, é a ponte USB-UART.
+On the bench board, viewed from the front with the module up and the USB sockets down, **3V3** is the first pin on the left. On the right column, just below RX, are **10** and **11** (UART), then **12** (button to ground) and **22** (LED with a resistor to ground). The shortest ground to the MAX3232 is the **G** at the top of that column. The button and the LED may use any other `G`. **5V** is the next-to-last pin on the left, above the bottom G, beside the UART connector: it stays unwired. The right connector, marked USB, is the native USB. The left one, marked UART, is the USB-UART bridge.
 
-No verso, com a etiqueta do módulo para cima, a imagem espelha: 3V3 à direita, e 10, 11, 12 e 22 à esquerda. O desenho da ligação traz, embaixo, o circuito do botão e do LED.
+On the back, with the module label up, the image is mirrored: 3V3 on the right, and 10, 11, 12, and 22 on the left. The wiring drawing has the button and LED circuit along the bottom.
 
-![Ligação da DevKitM-1 ao MAX3232, ao botão, ao LED e ao DB-9](docs/ligacao.svg)
+![DevKitM-1 wiring to the MAX3232, the button, the LED, and the DB-9](docs/ligacao.svg)
 
-![Montagem do cabo DB-9, pinos 2, 3 e 5](docs/cabo-db9.svg)
+![DB-9 cable assembly, pins 2, 3, and 5](docs/cabo-db9.svg)
 
-Na montagem do cabo, a vista dos copos de solda do macho coincide com a vista dos furos do 9120. Fileira larga para cima: da esquerda para a direita, 5, 4, 3, 2, 1. Os fios saem retos, 2 com 2, 3 com 3, 5 com 5. Os pinos 1, 4, 6, 7, 8 e 9 ficam vazios.
+On the cable, the solder-cup view of the male matches the hole view of the 9120. Wide row up: left to right, 5, 4, 3, 2, 1. The wires run straight, 2 to 2, 3 to 3, 5 to 5. Pins 1, 4, 6, 7, 8, and 9 stay empty.
 
-Com o cabo ainda solto, o multímetro em continuidade deve achar 2–2, 3–3 e 5–5, e deve achar o pino 9 isolado de 2, 3 e 5 nas duas pontas. O mesmo para os pinos 1 e 8. Depois o cabo entra no nobreak com a rede CA presente e sem carga crítica.
+With the cable still unplugged, a continuity meter must find 2–2, 3–3, and 5–5, and must find pin 9 isolated from 2, 3, and 5 on both ends. The same for pins 1 and 8. Then the cable goes into the UPS with utility present and no critical load.
 
-## Protocolo
+## Flash the firmware
 
-Família Eaton/Powerware XCP, a mesma do driver NUT `bcmxcp`. O 9120 é um equipamento conhecido desse driver.
+These steps are for Debian, Ubuntu, and other apt-based distributions. The native USB of the H2 is the Espressif device `303a:1001`. It shows up as `/dev/ttyACM0`. Do not use the other USB socket on the DevKit: that one is the USB-UART bridge on GPIO23/GPIO24.
+
+There is no secret to fill in. `secrets.yaml.example` only records that. Pairing does not use a Thread dataset, a Zigbee network key in the YAML, or an ESPHome API key.
+
+### Linux packages
+
+```bash
+sudo apt update
+sudo apt install python3 python3-venv python3-pip git
+```
+
+That is enough. ESPHome downloads its own ESP-IDF toolchain on the first compile. No extra serial-port package is required. The kernel creates `/dev/ttyACM0` when the native USB enumerates.
+
+### ESPHome
+
+ESPHome 2026.11 or newer. The Zigbee component in this project uses the ESP-IDF that version ships. Do not pin an older version in `esp32.framework.version`.
+
+From the project directory:
+
+```bash
+cd ~/projects/powerware-esp
+python3 -m venv .venv
+.venv/bin/pip install -U pip
+.venv/bin/pip install "esphome>=2026.11.0"
+```
+
+`.venv/`, `.esphome/`, and `secrets.yaml` stay out of Git.
+
+### Permission on the serial port
+
+`/dev/ttyACM0` is owned by `root:dialout` and is mode `crw-rw----`. A user who is not in `dialout` gets this ESPHome error:
+
+```text
+ERROR You do not have read or write permission on the selected serial port.
+```
+
+Opening the port from Python fails the same way: `PermissionError: [Errno 13] Permission denied: '/dev/ttyACM0'`.
+
+Add your user to the group once:
+
+```bash
+sudo usermod -aG dialout "$USER"
+```
+
+The group file changes immediately. The login session does not. Log out and back in, or reboot, then check that `dialout` is in the current session:
+
+```bash
+id
+ls -l /dev/ttyACM0
+```
+
+`id` must list `dialout`. If `/etc/group` already contains your user (`getent group dialout`) but `id` does not, this terminal was opened before the group was added.
+
+To flash from that same terminal, without logging out:
+
+```bash
+sg dialout -c 'cd ~/projects/powerware-esp && .venv/bin/esphome run powerware-9120.yaml --device /dev/ttyACM0'
+```
+
+### Write the image
+
+With `dialout` already active in the session:
+
+```bash
+cd ~/projects/powerware-esp
+.venv/bin/esphome run powerware-9120.yaml --device /dev/ttyACM0
+```
+
+`run` compiles if needed, writes the image, and then prints the USB log until you press Ctrl+C. Confirm the port first if more than one adapter is plugged in:
+
+```bash
+lsusb -d 303a:1001
+ls -l /dev/ttyACM0
+```
+
+If the write does not start, hold BOOT, tap RESET, and release BOOT.
+
+Later writes use the same USB port. The H2 has no IP network, so there is no ESPHome OTA.
+
+## Protocol
+
+Eaton/Powerware XCP, the same family as the NUT `bcmxcp` driver. The 9120 is a known device for that driver.
 
 | | |
 | --- | --- |
-| Enquadramento | 8 bits de dados, sem paridade, 1 stop bit (8N1). Sem handshake de software. |
-| Baud | Não há uma baud única. A varredura segue o driver NUT: 19200, 9600, 4800, 2400, 1200. O exemplo do spec é 19200 8N1. |
-| Tempo de resposta | Até 2,5 s. O cabeçalho do NUT diz que 1 s é pouco para o PW9120, e o spec permite ao UPS até 2 s antes de começar a responder. |
+| Framing | 8 data bits, no parity, 1 stop bit (8N1). No software handshake. |
+| Baud | There is no single baud rate. The scan follows the NUT driver: 19200, 9600, 4800, 2400, 1200. The spec example is 19200 8N1. |
+| Response time | Up to 2.5 s. The NUT header says 1 s is too short for the PW9120, and the spec allows the UPS up to 2 s before it starts answering. |
 
-Fontes públicas, sem bytes inventados:
+Public sources, with no invented bytes:
 
-- Eaton, *XCP Protocol Specification*, rev. C1, 13 de fevereiro de 2009: <https://networkupstools.org/protocols/eaton/XCP_Rev_C1_Public_021309.pdf>
-- NUT `drivers/bcmxcp.h`, `drivers/bcmxcp.c` e `drivers/bcmxcp_ser.c` em <https://github.com/networkupstools/nut>
-- *Powerware 9120 User's Guide, 700–3000 VA*, tabela da porta de comunicação
+- Eaton, *XCP Protocol Specification*, rev. C1, 13 February 2009: <https://networkupstools.org/protocols/eaton/XCP_Rev_C1_Public_021309.pdf>
+- NUT `drivers/bcmxcp.h`, `drivers/bcmxcp.c`, and `drivers/bcmxcp_ser.c` at <https://github.com/networkupstools/nut>
+- *Powerware 9120 User's Guide, 700–3000 VA*, communication-port table
 
-Quadro de comando (spec §3.2.2): `AB | tamanho | comando | checksum`. O checksum é o complemento de dois de 8 bits: a soma de todos os bytes, inclusive o checksum, é zero. O bloco de autorização do spec §4.3.1 é `AB 04 CF 69 E8 D5 5C` e não tem resposta.
+Command frame (spec §3.2.2): `AB | length | command | checksum`. The checksum is an 8-bit two's complement: the sum of every byte, including the checksum, is zero. The authorization block in spec §4.3.1 is `AB 04 CF 69 E8 D5 5C` and has no response.
 
-Quadro de resposta (spec §3.2.3): `AB | número do bloco | tamanho | sequência | dados | checksum`. Para os pedidos `0x31` a `0x43`, o número do bloco é o comando menos `0x30`. O comando `0xA0` (modo só de pedidos) devolve o bloco de identificação, com número de bloco `0x01`, como o NUT confere. Várias sequências se juntam até o bit `0x80` da sequência.
+Response frame (spec §3.2.3): `AB | block number | length | sequence | data | checksum`. For requests `0x31` through `0x43`, the block number is the command minus `0x30`. Command `0xA0` (requested-only mode) returns the identification block, block number `0x01`, which is what NUT checks. Several sequences are joined until bit `0x80` of the sequence byte is set.
 
-Na descoberta o firmware envia `0x1D` (o byte que `bcmxcp_ser.c` manda, com o comentário "ESC"), espera, manda a autorização, espera 0,5 s e pede `0xA0`. Se `0xA0` não responder, pede o bloco de identificação `0x31`. O spec §4.6 chama o caractere de saída de menu de `0x1B`. As duas fontes divergem; o código fica com o byte do driver que fala com o 9120.
+During discovery the firmware sends `0x1D` (the byte `bcmxcp_ser.c` sends, with the comment "ESC"), waits, sends the authorization, waits 0.5 s, and requests `0xA0`. If `0xA0` does not answer, it requests identification block `0x31`. Spec §4.6 calls the menu-backout character `0x1B`. The two sources disagree; the code keeps the byte from the driver that talks to the 9120.
 
-Depois da identificação o firmware pede a lista de comandos `0x40` (spec §5.1.1). Cada ação de controle é precedida do bloco de autorização e de uma espera de 0,5 s, o mínimo do spec §4.3 é 0,25 s. A resposta esperada é o ACK, bloco `0x09`.
+After identification the firmware requests the command list `0x40` (spec §5.1.1). Each control action is preceded by the authorization block and a 0.5 s wait. The spec §4.3 minimum is 0.25 s. The expected response is the ACK, block `0x09`.
 
-## O que o Home Assistant recebe
+## What Home Assistant receives
 
-Os binários e os números abaixo entram no coordenador Zigbee. Modelo, firmware, estado, alarmes e enlace serial são texto: ficam no log da USB, porque o componente Zigbee deste ESPHome não exporta `text_sensor`.
+The binary sensors, the numeric sensors, the four action switches, and the shutdown delay enter the Zigbee coordinator. Model, firmware, status, alarms, and serial link are text: they stay on the USB log, because this ESPHome Zigbee component does not export `text_sensor`. Zigbee attribute names are ASCII.
 
-Identificação, lida do bloco `0x31` (ou da resposta do `0xA0`):
+Identification, read from block `0x31` (or from the `0xA0` response):
 
-- **Modelo**: texto descritivo do bloco. O spec diz que esse texto não traz o fabricante, então não há sensor de fabricante.
-- **Firmware**: versões de CPU do bloco, no formato do NUT (`maior.menor` em hexadecimal). Os cinco primeiros nomes seguem a ordem do spec: painel, inversor, retificador, rede, display.
-- **Potência nominal**: o byte de kVA vezes 1000, ou, se esse byte é zero, a palavra seguinte (VA/50, byte baixo primeiro) vezes 50.
-- **Enlace serial**: a baud que respondeu, sempre em 8N1.
+- **Model**: descriptive text from the block. The spec says that text does not include the manufacturer, so there is no manufacturer sensor.
+- **Firmware**: CPU versions from the block, in the NUT format (`major.minor` in hexadecimal). The first five names follow the spec order: panel, inverter, rectifier, mains, display.
+- **Nominal power**: the kVA byte times 1000, or, if that byte is zero, the following word (VA/50, low byte first) times 50.
+- **Serial link**: the baud rate that answered, always 8N1.
 
-Estado, bloco `0x33`:
+Status, block `0x33`:
 
-- **Estado**: texto do byte 1 do spec §5.5.1. Código desconhecido usa o nibble alto, como o spec pede, e o valor hexadecimal vai junto.
-- **Online**: ligado quando o estado não é bateria (`0xF0`), não é desligado (`0x1x`) e não é saída aberta (`0x2x`). Bypass, buck e boost contam como online; o texto de estado distingue.
-- **Na bateria**: estado `0xF0`, ou bit 3 do byte de topologia (byte 2), ou alarme 168.
-- **Bateria baixa**: bit 5 do byte de topologia, ou alarme 56.
+- **Status**: text for byte 1 of spec §5.5.1. An unknown code uses the high nibble, as the spec asks, and the hexadecimal value is included.
+- **Online**: on when the status is not battery (`0xF0`), not off (`0x1x`), and not output open (`0x2x`). Bypass, buck, and boost count as online; the status text distinguishes them.
+- **On battery**: status `0xF0`, or bit 3 of the topology byte (byte 2), or alarm 168.
+- **Low battery**: bit 5 of the topology byte, or alarm 56.
 
-Medidores, bloco `0x34`. O mapa vem no bloco de identificação: byte zero significa medidor ausente; cada medidor presente ocupa 4 bytes, na ordem do mapa. Índice 0 é o medidor 1 do spec.
+Meters, block `0x34`. The map comes from the identification block: a zero byte means the meter is absent; each present meter takes 4 bytes, in map order. Index 0 is meter 1 in the spec.
 
-- **Tensão de entrada**: medidor 57, fase-neutro. Se o bloco disser uma fase, ou não disser o número de fases, e esse byte do mapa for zero, usa o medidor 4 (fase-fase).
-- **Tensão de saída**: medidor 79, fase-neutro. Na mesma condição, se ausente, usa o medidor 1. A tensão do inversor fica de fora: o spec avisa que ela pode diferir da tensão na carga.
-- **Carga da bateria**: medidor 35, porcentagem de energia útil.
-- **Autonomia**: medidor 36, segundos até o corte por tensão baixa da bateria.
-- **Carga**: medidor 48 se o mapa do UPS não for zero. No PDF público de 2009 esse medidor está como não usado; o `bcmxcp.h` atual do NUT mapeia o índice 47 para porcentagem de carga. Se o byte vier zero, a carga é `100 × VA de saída / VA nominal` (medidores 24 e 72), a mesma conta de `calculate_ups_load()` no NUT. Se nenhum dos dois existir, o sensor fica indisponível.
+- **Input voltage**: meter 57, phase-to-neutral. If the block says one phase, or does not say the phase count, and that map byte is zero, meter 4 (phase-to-phase) is used.
+- **Output voltage**: meter 79, phase-to-neutral. Under the same condition, if it is absent, meter 1 is used. Inverter voltage is left out: the spec warns that it can differ from the voltage at the load.
+- **Battery charge**: meter 35, percent of usable energy.
+- **Runtime**: meter 36, seconds until low-battery cutoff.
+- **Load**: meter 48 if the UPS map byte is not zero. In the public 2009 PDF that meter is marked unused; the current NUT `bcmxcp.h` maps index 47 to load percent. If the byte is zero, load is `100 × output VA / nominal VA` (meters 24 and 72), the same calculation as `calculate_ups_load()` in NUT. If neither exists, the sensor is unavailable.
 
-Alarmes, bloco `0x35`. Cada bit 1 do mapa no bloco de identificação corresponde a um byte no bloco de alarmes. Byte zero é inativo. O número entre colchetes é o índice do spec / NUT. Os nomes cobrem os alarmes úteis num 9120; os outros aparecem como `alarme N`, sem nome inventado. Em equipamentos antigos o spec diz que o byte só separa zero de diferente de zero.
+Alarms, block `0x35`. Each 1 bit in the map from the identification block corresponds to one byte in the alarm block. A zero byte is inactive. The number in brackets is the spec / NUT index. The names cover the alarms that matter on a 9120; the others appear as `alarm N`, with no invented name. On old equipment the spec says the byte only separates zero from non-zero.
 
-A leitura repete a cada 30 s. Se três leituras falharem, a baud é procurada de novo. Nesse intervalo os números ficam indisponíveis e os textos de estado e alarmes passam a `sem comunicação`. Os binários guardam o último valor até a leitura seguinte. Uma ação em curso espera a leitura terminar; uma segunda ação, enquanto a primeira não acaba, é recusada.
+The poll repeats every 30 s. If three polls fail, the baud rate is scanned again. During that gap the numbers are unavailable and the status and alarm texts become `no communication`. The binary sensors keep the last value until the next poll. An action in progress waits until the poll finishes; a second action, while the first has not finished, is refused.
 
-## Ações
+## Actions
 
-O Home Assistant mostra quatro interruptores. Ligar um dispara o comando e o interruptor volta a desligado. Não são o estado da saída.
+Home Assistant shows four switches. Turning one on sends the command and the switch returns to off. They are not the output state.
 
-| Interruptor | Comando | Efeito |
+| Switch | Command | Effect |
 | --- | --- | --- |
-| Ligar saída | `0x89` | Liga a saída na hora. |
-| Desligar saída | `0x8B` | Corta a saída na hora e ela permanece desligada até um comando de ligar ou o botão do nobreak. |
-| Desligar e religar | `0x8A` | Corta a saída depois do atraso e só a religa com a rede de volta, estável. |
-| Teste de bateria | `0xB1` | O nobreak passa a usar a bateria. O atraso inicial é 10 s e a duração é 30 s, o par do exemplo do spec §6.2.1 e do NUT. |
+| Turn output on | `0x89` | Turns the output on immediately. |
+| Turn output off | `0x8B` | Cuts the output immediately. It stays off until an on command or the UPS front button. |
+| Shutdown and restart | `0x8A` | Cuts the output after the delay and turns it back on only when utility is back and stable. |
+| Battery test | `0xB1` | The UPS runs from the battery. The start delay is 10 s and the duration is 30 s, the pair from the spec §6.2.1 example and from NUT. |
 
-**Atraso para desligar** é o número, em segundos, do comando `0x8A`. O valor inicial é 120, o mesmo padrão do NUT. A faixa é 0 a 65534, o limite do spec. Zero corta na hora e ainda assim religa quando a rede volta.
+**Shutdown delay** is the number, in seconds, for command `0x8A`. The initial value is 120, the NUT default. The range is 0 to 65534, the spec limit. Zero cuts immediately and still restarts when utility returns.
 
-Se o nobreak responder à lista `0x40`, o interruptor só envia o comando que estiver nessa lista. Os outros aparecem no Home Assistant, mas o toque só gera um aviso no log da USB. Se o 9120 não tiver essa lista, as quatro ações ficam disponíveis. O NUT, nesse caso, oferece desligar, desligar e religar e o teste de bateria; ligar a saída entra junto porque é o par do desligamento imediato.
+If the UPS answers the `0x40` list, a switch sends a command only when that command is on the list. The others still appear in Home Assistant, but a press only writes a warning to the USB log. If the 9120 has no such list, all four actions are available. In that case NUT offers output off, shutdown and restart, and the battery test; turn output on is included here because it is the pair of the immediate off command.
 
-Um comando anunciado fora dessas quatro, por exemplo bypass (`0x88`) ou teste de sistema (`0xB2`), fica só no log. Não há botão para ele.
+A command advertised outside those four, for example bypass (`0x88`) or system test (`0xB2`), stays in the log only. There is no button for it.
 
-Desligar corta a carga. O teste de bateria tira o nobreak da rede por cerca de 40 s. Faça os dois sem equipamento crítico na saída.
+Turning the output off cuts the load. The battery test takes the UPS off utility for about 40 s. Do both without critical equipment on the output.
 
-## O que fica de fora
+## Left out
 
-- Bypass, tomadas individuais, desligamento em data e hora, bipe e ajuste de tensão. Se o nobreak anunciar esses comandos, o log da USB registra o código e o firmware não os envia.
-- Fabricante como dado lido do UPS.
-- Tensão do inversor no lugar da tensão de saída.
-- Fases L2 e L3 em sensores separados. O 9120 de 3000 VA é monofásico. Se o bloco disser mais de uma fase, a tensão publicada é só a da fase A, e não há troca para a medida fase-fase.
-- Pinagem RJ. O guia de 700–3000 VA documenta DB-9.
-- Confirmação com um 9120 ligado. O protocolo está implementado a partir das fontes acima; esta máquina não falou com o nobreak.
-
-## Gravação
-
-Nada neste repositório foi gravado no módulo.
-
-1. Instale o ESPHome 2026.11 ou mais novo. O componente Zigbee deste projeto usa o ESP-IDF que essa versão traz; não fixe uma versão mais antiga em `esp32.framework.version`.
-2. Não há segredo para preencher. `secrets.yaml.example` só registra isso. O pareamento não usa dataset Thread, chave de rede no YAML nem chave da API do ESPHome.
-3. A primeira gravação usa a USB que já aparece como Espressif `303a:1001` (`/dev/ttyACM0`), não a outra porta USB da DevKit (a ponte UART em GPIO23/GPIO24). O seu usuário precisa conseguir abrir essa porta (grupo `dialout`). Este ambiente não abriu a porta e não usou `sudo`.
-4. Na pasta do projeto:
-
-   ```bash
-   esphome run powerware-9120.yaml
-   ```
-
-   Se a gravação não começar, segure BOOT, toque RESET e solte BOOT.
-5. As gravações seguintes também são por essa USB. Sem rede IP no H2, não há OTA do ESPHome.
+- Bypass, individual outlets, off at a date and time, the beeper, and output-voltage trim. If the UPS advertises those commands, the USB log records the code and the firmware does not send them.
+- Manufacturer as a value read from the UPS.
+- Inverter voltage in place of output voltage.
+- L2 and L3 as separate sensors. The 3000 VA 9120 is single-phase. If the block says more than one phase, the published voltage is phase A only, and there is no switch to the phase-to-phase measurement.
+- An RJ pinout. The 700–3000 VA guide documents a DB-9.
+- A check against a live 9120. The protocol is implemented from the sources above; this machine has not talked to the UPS.
 
 ## Home Assistant
 
-Abra a permissão de entrada no coordenador Zigbee antes de ligar o H2 pela primeira vez. O firmware, ainda sem rede gravada, inicia o *network steering* sozinho e procura um coordenador que esteja aceitando dispositivos. Se não encontrar, tenta de novo dez vezes, com um segundo entre elas, e depois a cada dez minutos.
+Allow joining on the Zigbee coordinator before powering the H2 for the first time. The firmware, with no network stored yet, starts network steering on its own and looks for a coordinator that is accepting devices. If it finds none, it tries again ten times, one second apart, and then every ten minutes.
 
-O papel é end device, não roteador, e a placa não dorme: a USB fica alimentando o H2 enquanto ele lê o nobreak. A fonte de energia anunciada no cluster básico é DC.
+The role is end device, not router, and the board does not sleep: USB powers the H2 while it reads the UPS. The power source announced in the basic cluster is DC.
 
-No Home Assistant aparecem os sensores numéricos, os binários, os quatro interruptores de ação e o atraso para desligar. Cada um vira um endpoint Zigbee. Os textos (modelo, firmware, estado, alarmes e enlace serial) continuam no firmware e no log da USB. Esta versão do componente Zigbee do ESPHome não publica `text_sensor`. O nome no atributo Zigbee é ASCII, então o acento de "Tensão" não entra nessa descrição.
-
-Para parear de novo, segure o botão do GPIO12 por 10 segundos com o coordenador aceitando dispositivos. O LED volta a piscar até a nova rede aceitar o H2. Um end device que já entrou não procura outra rede em cada boot.
+To pair again, hold the GPIO12 button for 10 seconds while the coordinator is allowing joins. The LED blinks again until the new network accepts the H2. An end device that has already joined does not search for another network on every boot.
